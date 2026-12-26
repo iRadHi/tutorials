@@ -1,0 +1,9 @@
+# Everything is ignored except what is listed here.
+# To publish another app, add a line for its folder.
+/*
+!/.gitignore
+!/README.md
+
+!/English/
+/English/*
+!/English/Unit2Spies/
