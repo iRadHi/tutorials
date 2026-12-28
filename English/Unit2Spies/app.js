@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const WORDS = window.WORDS, TOPICS = window.TOPICS, CONFUSE = window.CONFUSE, LESSONS = window.LESSONS;
+  const WORDS = window.WORDS, TOPICS = window.TOPICS, CONFUSE = window.CONFUSE, LESSONS = window.LESSONS, BASICS = window.BASICS;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const app = $('#app'), KEY = 'unit2spies';
   const wordBy = Object.fromEntries(WORDS.map(w => [w.en, w]));
@@ -431,8 +431,14 @@
     };
     inp.oninput = draw; draw();
   }
+  function basics() {
+    const next = BASICS.find(c => !S.lessons[c.id]) || BASICS[0];
+    app.innerHTML = `<div class="page lesson"><h1>${rich('Present Perfect')} מההתחלה</h1><p class="lead">חמישה פרקים קצרים, בלי להניח שאתה יודע משהו. אחרי כל רעיון יש שאלה אחת, ואם טעית תקבל רמז.</p>
+      <div class="btns" style="margin-bottom:30px"><a class="btn" href="#l-${next.id}" style="text-decoration:none">${BASICS.every(c => S.lessons[c.id]) ? 'לעבור שוב מההתחלה' : BASICS.some(c => S.lessons[c.id]) ? 'המשך' : 'התחל'}</a></div>
+      <div class="rows">${BASICS.map((c, i) => `<a class="row" href="#l-${c.id}"><span><b>${i + 1}. ${rich(c.name)}</b><small>${c.s.length} מסכים</small></span><span class="pct">${S.lessons[c.id] ? 'הושלם ✓' : ''}</span></a>`).join('')}</div></div>`;
+  }
   function grammar() {
-    const block = (g, name) => `<section><h2>${auto(name)}</h2><div class="rows">${TOPICS.filter(t => t.group === g).map(t => `<a class="row" href="#t-${t.id}"><span><b>${rich(t.name)}</b><small>${t.q.length} ${t.drill ? 'פעלים' : 'שאלות'}</small></span>${meter(topicPct(t))}</a>`).join('')}</div>
+    const block = (g, name) => `<section><h2>${auto(name)}</h2><div class="rows">${g === 'pp' ? `<a class="row first" href="#basics"><span><b>לא ברור? מתחילים כאן</b><small>הסבר מההתחלה, עם ציורים. ${BASICS.filter(c => S.lessons[c.id]).length} מתוך ${BASICS.length} פרקים</small></span></a>` : ''}${TOPICS.filter(t => t.group === g).map(t => `<a class="row" href="#t-${t.id}"><span><b>${rich(t.name)}</b><small>${t.q.length} ${t.drill ? 'פעלים' : 'שאלות'}</small></span>${meter(topicPct(t))}</a>`).join('')}</div>
       <p style="margin-top:18px"><button class="btn line" data-mix="${g}">תרגול מעורב</button></p></section>`;
     app.innerHTML = `<div class="page"><h1>דקדוק</h1><p class="lead">בכל נושא יש שיעור מודרך קצר ואז תרגול. האחוז מראה על כמה מהשאלות בנושא ענית נכון.</p><div class="cols">${block('pp', 'Present Perfect')}${block('rc', 'Relative Clauses')}</div></div>`;
     $$('[data-mix]').forEach(b => b.onclick = () => { const f = () => start(grammarMix(12, b.dataset.mix), { more: f, back: '#grammar' }); f(); });
@@ -440,6 +446,7 @@
   function topic(t) {
     app.innerHTML = `<div class="page lesson"><h1>${rich(t.name)}</h1><p class="lead"><bdi dir="ltr">${esc(t.en)}</bdi></p>
       <div class="btns" style="margin-bottom:34px"><a class="btn ${S.lessons[t.id] ? 'line' : ''}" href="#l-${t.id}" style="text-decoration:none">${S.lessons[t.id] ? 'שיעור מודרך שוב' : 'התחל שיעור מודרך'}</a><a class="btn line" href="#grammar" style="text-decoration:none">כל הנושאים</a></div>
+      ${t.group === 'pp' && !t.drill ? '<p class="note">הזמן הזה עדיין לא ברור? <a href="#basics">התחל מההסבר המלא</a>, ואז חזור לכאן.</p>' : ''}
       <h2>הכלל בקצרה</h2>
       ${ruleHtml(t)}
       ${t.ex.length ? `<h2>דוגמאות</h2><div class="exs">${t.ex.map(e => `<div><b>${esc(e[0])}</b><span>${rich(e[1])}</span></div>`).join('')}</div>` : ''}
@@ -451,28 +458,51 @@
   const practice = t => start(pickQs(t.q, 12).map(GQ), { more: () => practice(t), back: '#t-' + t.id });
 
   // ================= guided lesson: one idea per screen, a small question before moving on =================
+  // timeline drawing: how the action sits between the past and now
+  function timeline([kind, label, now = 'now']) {
+    const txt = (x, y, s, c = '#fff') => `<text x="${x}" y="${y}" fill="${c}" text-anchor="middle">${esc(s)}</text>`;
+    const dot = (x, c = '#ffc53a', r = 8) => `<circle cx="${x}" cy="70" r="${r}" fill="${c}"/>`;
+    const art = {
+      past: `<path d="M70 48h76v44H70z" fill="none" stroke="#ffc53a" stroke-width="3"/>${dot(108)}${txt(108, 36, label, '#ffc53a')}`,
+      result: `${dot(90)}<path d="M90 58C130 8 250 8 292 52" fill="none" stroke="#ffc53a" stroke-width="4"/><path d="M299 60l-15-5 11-9z" fill="#ffc53a"/>${txt(90, 100, label, '#ffc53a')}`,
+      life: `<path d="M50 56V44H300V56" fill="none" stroke="#ffc53a" stroke-width="3"/>${[95, 160, 235].map(x => dot(x, '#8fb4c0', 6)).join('')}${txt(175, 32, label, '#ffc53a')}`,
+      cont: `<path d="M90 70H300" stroke="#ffc53a" stroke-width="12"/>${dot(90)}${txt(190, 48, label, '#ffc53a')}`,
+    }[kind];
+    const alt = { past: 'הפעולה כולה בעבר, מנותקת מעכשיו', result: 'הפעולה בעבר, ויש ממנה חץ לתוצאה עכשיו', life: 'הפעולה קרתה מתישהו בין תחילת החיים לעכשיו', cont: 'הפעולה התחילה בעבר ונמשכת עד עכשיו' }[kind];
+    return `<svg class="tl" viewBox="0 0 360 124" direction="ltr" role="img" aria-label="${alt}"><path d="M14 70H340" stroke="#5f8c9a" stroke-width="3"/><path d="M350 70l-13-7v14z" fill="#5f8c9a"/>${art}<path d="M304 56v28" stroke="#fff" stroke-width="4"/>${txt(304, 104, now)}${txt(30, 104, 'past', '#8fb4c0')}</svg>`;
+  }
+  const asScreen = x => Array.isArray(x) ? { t: x[0], p: [x[1]], ex: [[x[2], x[3]]], ask: x[4], o: x[5], hint: x[6] } : x;
+  const chapterBy = id => BASICS.find(c => c.id === id);
+
   function guided(t, i = 0) {
-    const L = LESSONS[t.id];
-    const top = `<div class="run-top"><a class="quit" href="#t-${t.id}">✕ יציאה</a><div class="meter"><i style="width:${100 * i / L.length}%"></i></div><span class="count"><bdi dir="ltr">${Math.min(i + 1, L.length)} / ${L.length}</bdi></span></div>`;
+    const chap = chapterBy(t.id), L = (chap ? chap.s : LESSONS[t.id]).map(asScreen), exit = chap ? '#basics' : '#t-' + t.id;
+    const top = `<div class="run-top"><a class="quit" href="${exit}">✕ יציאה</a><div class="meter"><i style="width:${100 * i / L.length}%"></i></div><span class="count"><bdi dir="ltr">${Math.min(i + 1, L.length)} / ${L.length}</bdi></span></div>`;
     window.scrollTo(0, 0);
     if (i >= L.length) {
       S.lessons[t.id] = 1; save();
+      if (chap) {
+        const nx = BASICS[BASICS.indexOf(chap) + 1];
+        app.innerHTML = `<div class="run lesson">${top}<h1 class="g-title">סיימת את הפרק</h1><p class="lead">${nx ? `הפרק הבא: ${rich(nx.name)}` : 'סיימת את כל הפרקים. עכשיו אתה מוכן לתרגול הרגיל. אפשר לחזור לכל פרק מתי שרוצים.'}</p>
+          <div class="btns"><a class="btn" id="go" href="${nx ? '#l-' + nx.id : '#t-pp1'}" style="text-decoration:none">${nx ? 'לפרק הבא' : 'לתרגול הראשון'}</a><button class="btn line" id="back">חזור על הפרק</button><a class="btn line" href="#basics" style="text-decoration:none">כל הפרקים</a></div></div>`;
+        $('#back').onclick = () => guided(t); $('#go').focus({ preventScroll: true });
+        return;
+      }
       app.innerHTML = `<div class="run lesson">${top}<h1 class="g-title">סיימת את השיעור</h1><p class="lead">זה הכלל בקצרה. עכשיו מתרגלים אותו, ואפשר לפתוח אותו שוב מתוך כל שאלה.</p>${ruleHtml(t)}<div class="btns"><button class="btn" id="go">התחל תרגול</button><button class="btn line" id="back">חזור על השיעור</button></div></div>`;
       $('#go').onclick = () => practice(t); $('#back').onclick = () => guided(t); $('#go').focus({ preventScroll: true });
       return;
     }
-    const [title, text, ex, note, ask, opts, hint] = L[i], right = opts.split('|')[0], o = shuffle(opts.split('|'));
+    const { t: title, p, v, ex, ask, o: opts, hint, why } = L[i], right = opts.split('|')[0], o = shuffle(opts.split('|'));
     const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<mark>$1</mark>').replace(/~~(.+?)~~/g, '<s>$1</s>');
-    app.innerHTML = `<div class="run">${top}<h1 class="g-title">${rich(title)}</h1><p class="g-text">${rich(text)}</p>
-      <div class="g-ex"><p dir="ltr">${fmt(ex)}</p><span>${rich(note)}</span></div>
-      <p class="instr">בדוק את עצמך</p><p class="g-ask" dir="${isHe(ask) ? 'rtl' : 'ltr'}">${isHe(ask) ? rich(ask).replace(/___/g, '<span class="gap">&nbsp;</span>') : gaps(ask, '<span class="gap">&nbsp;</span>')}</p>
+    app.innerHTML = `<div class="run">${top}<h1 class="g-title">${rich(title)}</h1>${p.map(x => `<p class="g-text">${rich(x)}</p>`).join('')}
+      ${ex || v ? `<div class="g-ex">${v ? timeline(v) : ''}${(ex || []).map(([en, he]) => `<div class="g-line"><p dir="ltr">${fmt(en)}</p><span>${rich(he)}</span></div>`).join('')}</div>` : ''}
+      <p class="instr">${ex ? 'בדוק את עצמך' : 'מה נכון?'}</p><p class="g-ask" dir="${isHe(ask) ? 'rtl' : 'ltr'}">${isHe(ask) ? rich(ask).replace(/___/g, '<span class="gap">&nbsp;</span>') : gaps(ask, '<span class="gap">&nbsp;</span>')}</p>
       <div class="opts ${o.some(x => x.length > 26) ? 'long' : ''} ${isHe(right) ? '' : 'ltr'}">${o.map(x => `<button class="opt">${auto(x)}</button>`).join('')}</div>
       <div class="g-fb" aria-live="polite"></div><div class="btns" style="margin-top:20px">${i ? '<button class="btn line" id="back">הקודם</button>' : ''}<button class="btn" id="next" disabled>הבא</button></div></div>`;
     $$('.opt').forEach((b, j) => b.onclick = () => {
       const ok = o[j] === right; tone(ok);
       b.classList.add(ok ? 'good' : 'wrong'); b.disabled = true;
-      $('.g-fb').innerHTML = ok ? '<b class="ok">נכון!</b>' : `<b class="bad">עוד לא.</b> ${rich(hint)} נסה שוב.`;
-      if (ok) { $$('.opt').forEach(x => x.disabled = true); $('#next').disabled = false; $('#next').focus(); }
+      $('.g-fb').innerHTML = ok ? `<b class="ok">נכון!</b> ${why ? rich(why) : ''}` : `<b class="bad">עוד לא.</b> ${rich(hint)} נסה שוב.`;
+      if (ok) { const g = $$('.g-ask .gap'), w = right.split(' … '); g.forEach((x, k) => { x.textContent = w.length === g.length ? w[k] : right; x.classList.add('good'); }); $$('.opt').forEach(x => x.disabled = true); $('#next').disabled = false; $('#next').focus(); }
     });
     $('#next').onclick = () => guided(t, i + 1);
     if (i) $('#back').onclick = () => guided(t, i - 1);
@@ -485,7 +515,7 @@
   }
 
   function topbar(h) {
-    const cur = /^#[tl]-/.test(h) ? '#grammar' : h === '#words' || h === '#match' ? '#vocab' : h;
+    const cur = /^#([tl]-|basics)/.test(h) ? '#grammar' : h === '#words' || h === '#match' ? '#vocab' : h;
     $('#top').innerHTML = `<div class="bar"><span class="brand">סוכן סמוי</span><nav aria-label="ראשי">${[['#home', 'בית'], ['#vocab', 'מילים'], ['#grammar', 'דקדוק'], ['#exam', 'מבחן']].map(([a, b]) => `<a href="${a}" ${cur === a ? 'aria-current="page"' : ''}>${b}</a>`).join('')}</nav>
       <div class="tools"><span>יחידה 2</span><button class="mute" aria-pressed="${S.mute}" aria-label="${S.mute ? 'הפעל צלילים' : 'השתק צלילים'}" title="${S.mute ? 'הפעל צלילים' : 'השתק צלילים'}">${S.mute ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path d="M16 9l6 6m0-6l-6 6" stroke="currentColor" stroke-width="2"/></svg>' : ICON}</button></div></div>`;
     $('.mute').onclick = () => { S.mute = !S.mute; save(); topbar(location.hash || '#home'); };
@@ -497,9 +527,10 @@
     if (h === '#run') { if (run) return show(); return location.replace('#home'); }
     run = null;
     if (h === '#match') return matchGame();
+    if (h.startsWith('#l-') && chapterBy(h.slice(3))) return guided(chapterBy(h.slice(3)));
     if (h.startsWith('#l-') && topicBy[h.slice(3)]) return guided(topicBy[h.slice(3)]);
     if (h.startsWith('#t-') && topicBy[h.slice(3)]) topic(topicBy[h.slice(3)]);
-    else (({ '#vocab': vocab, '#grammar': grammar, '#words': words, '#exam': exam })[h] || home)();
+    else (({ '#vocab': vocab, '#grammar': grammar, '#words': words, '#basics': basics, '#exam': exam })[h] || home)();
     window.scrollTo(0, 0);
   }
   document.addEventListener('click', e => {

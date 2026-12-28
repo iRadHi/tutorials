@@ -100,9 +100,13 @@ table { width: 100%; border-collapse: collapse; margin-top: 28px; } td, th { pad
 
 /* ---------- guided lesson + rule ---------- */
 .g-title { font-size: clamp(42px, 7vw, 58px); margin-bottom: 12px; }
-.g-text { font-size: 21px; margin-bottom: 22px; }
+.g-text { font-size: 21px; margin-bottom: 14px; } .g-text + .g-ex { margin-top: 22px; } .g-text + .instr { margin-top: 26px; }
 .g-ex { background: var(--night); color: #cfe0e5; border-radius: 4px; padding: 22px 26px; margin-bottom: 32px; }
 .g-ex p { font-size: clamp(21px, 3.4vw, 27px); font-weight: 700; color: #fff; text-align: left; line-height: 1.4; margin-bottom: 8px; }
+.g-line + .g-line { margin-top: 16px; padding-top: 16px; border-top: 1px solid #2a5663; } .g-line span { display: block; }
+.g-ex s { color: #f0a59a; text-decoration-thickness: 2px; }
+.tl { display: block; width: 100%; max-width: 480px; margin: 0 auto 14px; font: 700 15px var(--text); }
+.row.first { background: #fff1c9; } .row.first:hover { background: #ffe9ab; }
 .g-ex mark { background: none; color: var(--sun); }
 .g-ask { font-size: 23px; font-weight: 700; margin-bottom: 18px; } .g-ask[dir=ltr] { text-align: left; }
 .g-fb { min-height: 28px; margin-top: 16px; } .g-fb .ok { color: var(--ok); } .g-fb .bad { color: var(--bad); }
