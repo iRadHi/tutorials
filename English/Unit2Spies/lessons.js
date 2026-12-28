@@ -39,7 +39,7 @@ pp6: [
   ['פותרים יחד', 'It is the longest book I ___ ever ___ (read). רואים the longest, ולכן Present Perfect. הנושא הוא I, ולכן have. read – read – read.', 'It is the longest book I **have** ever **read**.', 'ever יושבת בין have ל־V3.', 'עכשיו אתה: That’s the worst joke he ___ ever ___ (tell).', 'has … told|have … told|has … tell', 'he מקבל has. tell – told – told.'],
 ],
 r1: [
-  ['מה עושה פסוקית זיקה?', 'היא מוסיפה פרטים על שם העצם שלפניה, כדי שנדע על מי או על מה מדברים. בעברית זו המילה "ש".', 'I know the girl **who won**.', 'אני מכיר את הילדה שניצחה. איזו ילדה? זו שניצחה.', 'The man who called is my uncle. מה אומר לנו איזה איש?', 'who called|is my uncle', 'חפש את החלק שמתחיל במילת היחס.'],
+  ['מה עושה פסוקית זיקה?', 'היא מוסיפה פרטים על שם העצם שלפניה, כדי שנדע על מי או על מה מדברים. בעברית זו המילה "ש".', 'I know the girl **who won**.', 'אני מכיר את הילדה שניצחה. איזו ילדה? זו שניצחה.', 'The man who called is my uncle. מה אומר לנו איזה איש?', 'who called|is my uncle', 'חפש את החלק שמתחיל במילת הזיקה.'],
   ['who לאנשים', 'מסתכלים על המילה שלפני החסר. אם זה אדם, בוחרים who.', 'the **teacher who** helped me', 'teacher, firefighter, people, someone: כולם אנשים.', 'The officer ___ stopped us was polite.', 'who|which', 'officer הוא אדם.'],
   ['which לדברים ולבעלי חיים', 'אם המילה שלפני החסר היא חפץ, רעיון או בעל חיים, בוחרים which.', 'the **book which** I read · a **dog which** swims', 'גם accident ו־code הם דברים.', 'This is the key ___ opens the door.', 'which|who', 'key הוא חפץ.'],
   ['לא אומרים פעמיים', 'who / which כבר מחליפות את he, she, it. לכן מוחקים את המילה הכפולה.', 'the man **who** lives here', 'לא נכון: the man who he lives here.', 'איזה משפט נכון?', 'The movie which I saw was long.|The movie which I saw it was long.', 'which כבר מחליף את it.'],
@@ -66,7 +66,7 @@ r4: [
 r5: [
   ['צעד 1: מוצאים את המילה שחוזרת', 'במשפט השני יש מילה שמצביעה על משהו מהמשפט הראשון.', 'I have a cousin. **She** lives in Canada.', 'She היא a cousin.', 'This is the café. We ate there. איזו מילה חוזרת על the café?', 'there|We|ate', 'איזו מילה מתארת את המקום?'],
   ['צעד 2: מחליפים אותה', 'במקום he / she / they שמים who. במקום it שמים which. במקום there שמים where. במקום then שמים when. במקום his / her / its שמים whose.', '~~She~~ **who** lives in Canada', 'המילה הישנה נמחקת. לא משאירים את שתיהן.', 'במה מחליפים את His ב־His bike was stolen?', 'whose|who|which', 'His מראה שייכות.'],
-  ['צעד 3: מעבירים להתחלת הפסוקית', 'אם המילה שהחלפנו הייתה בסוף, מילת היחס עוברת להתחלה.', 'We ate **there**. → **where** we ate', 'ועכשיו מחברים: This is the café where we ate.', 'I bought it in Paris. איך נראית הפסוקית?', 'which I bought in Paris|I bought which in Paris|which I bought it in Paris', 'which בהתחלה, ו־it נמחק.'],
+  ['צעד 3: מעבירים להתחלת הפסוקית', 'אם המילה שהחלפנו הייתה בסוף, מילת הזיקה עוברת להתחלה.', 'We ate **there**. → **where** we ate', 'ועכשיו מחברים: This is the café where we ate.', 'I bought it in Paris. איך נראית הפסוקית?', 'which I bought in Paris|I bought which in Paris|which I bought it in Paris', 'which בהתחלה, ו־it נמחק.'],
   ['צעד 4: מצמידים למילה הנכונה', 'הפסוקית באה מיד אחרי המילה שהיא מתארת, גם אם זה באמצע המשפט.', 'The man is my uncle. He called you. → **The man who called you** is my uncle.', 'who called you מתאר את The man, ולכן נצמד אליו.', 'The boy is crying. His bike was stolen.', 'The boy whose bike was stolen is crying.|The boy is crying whose bike was stolen.|The boy whose his bike was stolen is crying.', 'הפסוקית נצמדת ל־The boy, ו־His נמחק.'],
 ],
 v3: [

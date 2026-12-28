@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const WORDS = window.WORDS, TOPICS = window.TOPICS, CONFUSE = window.CONFUSE, LESSONS = window.LESSONS, BASICS = window.BASICS;
+  const WORDS = window.WORDS, TOPICS = window.TOPICS, CONFUSE = window.CONFUSE, LESSONS = window.LESSONS, BASICS = window.BASICS, TEXTS = window.TEXTS;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const app = $('#app'), KEY = 'unit2spies';
   const wordBy = Object.fromEntries(WORDS.map(w => [w.en, w]));
@@ -9,7 +9,7 @@
 
   // ================= saved progress =================
   // w[en] / g[id] = { b: level 0-5, t: last time, x: number of mistakes, ok: last answer was right }
-  let S = { w: {}, g: {}, days: {}, exams: [], lessons: {}, mute: false };
+  let S = { w: {}, g: {}, days: {}, exams: [], lessons: {}, texts: {}, mute: false };
   try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY))); } catch (e) { /* first visit or blocked storage */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private mode */ } };
   const dayKey = (d = new Date()) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
@@ -433,14 +433,15 @@
   }
   function basics() {
     const next = BASICS.find(c => !S.lessons[c.id]) || BASICS[0];
-    app.innerHTML = `<div class="page lesson"><h1>${rich('Present Perfect')} מההתחלה</h1><p class="lead">שישה פרקים קצרים, בלי להניח שאתה יודע משהו. אחרי כל רעיון יש שאלה אחת, ואם טעית תקבל רמז.</p>
+    app.innerHTML = `<div class="page lesson"><h1>${rich('Present Perfect')} מההתחלה</h1><p class="lead">שבעה פרקים קצרים, בלי להניח שאתה יודע משהו. אחרי כל רעיון יש שאלה אחת, ואם טעית תקבל רמז.</p>
       <div class="btns" style="margin-bottom:30px"><a class="btn" href="#l-${next.id}" style="text-decoration:none">${BASICS.every(c => S.lessons[c.id]) ? 'לעבור שוב מההתחלה' : BASICS.some(c => S.lessons[c.id]) ? 'המשך' : 'התחל'}</a></div>
       <div class="rows">${BASICS.map((c, i) => `<a class="row" href="#l-${c.id}"><span><b>${i + 1}. ${rich(c.name)}</b><small>${c.s.length} מסכים</small></span><span class="pct">${S.lessons[c.id] ? 'הושלם ✓' : ''}</span></a>`).join('')}</div></div>`;
   }
   function grammar() {
     const block = (g, name) => `<section><h2>${auto(name)}</h2><div class="rows">${g === 'pp' ? `<a class="row first" href="#basics"><span><b>לא ברור? מתחילים כאן</b><small>הסבר מההתחלה, עם ציורים. ${BASICS.filter(c => S.lessons[c.id]).length} מתוך ${BASICS.length} פרקים</small></span></a>` : ''}${TOPICS.filter(t => t.group === g).map(t => `<a class="row" href="#t-${t.id}"><span><b>${rich(t.name)}</b><small>${t.q.length} ${t.drill ? 'פעלים' : 'שאלות'}</small></span>${meter(topicPct(t))}</a>`).join('')}</div>
       <p style="margin-top:18px"><button class="btn line" data-mix="${g}">תרגול מעורב</button></p></section>`;
-    app.innerHTML = `<div class="page"><h1>דקדוק</h1><p class="lead">בכל נושא יש שיעור מודרך קצר ואז תרגול. האחוז מראה על כמה מהשאלות בנושא ענית נכון.</p><div class="cols">${block('pp', 'Present Perfect')}${block('rc', 'Relative Clauses')}</div></div>`;
+    app.innerHTML = `<div class="page"><h1>דקדוק</h1><p class="lead">בכל נושא יש שיעור מודרך קצר ואז תרגול. האחוז מראה על כמה מהשאלות בנושא ענית נכון.</p>
+      <section class="texts"><h2>טקסט שלם, כמו בחוברת</h2><div class="rows">${TEXTS.map(x => `<a class="row" href="#x-${x.id}"><span><b>${auto(x.name)}</b><small>זמנים ומילות זיקה יחד, ${x.p.join('').split('{').length - 1} בחירות</small></span>${meter(S.texts[x.id] || 0)}</a>`).join('')}</div></section><div class="cols">${block('pp', 'Present Perfect')}${block('rc', 'Relative Clauses')}</div></div>`;
     $$('[data-mix]').forEach(b => b.onclick = () => { const f = () => start(grammarMix(12, b.dataset.mix), { more: f, back: '#grammar' }); f(); });
   }
   function topic(t) {
@@ -483,7 +484,7 @@
       if (chap) {
         const nx = BASICS[BASICS.indexOf(chap) + 1];
         app.innerHTML = `<div class="run lesson">${top}<h1 class="g-title">סיימת את הפרק</h1><p class="lead">${nx ? `הפרק הבא: ${rich(nx.name)}` : 'סיימת את כל הפרקים. עכשיו אתה מוכן לתרגול הרגיל. אפשר לחזור לכל פרק מתי שרוצים.'}</p>
-          <div class="btns"><a class="btn" id="go" href="${nx ? '#l-' + nx.id : '#t-pp1'}" style="text-decoration:none">${nx ? 'לפרק הבא' : 'לתרגול הראשון'}</a><button class="btn line" id="back">חזור על הפרק</button><a class="btn line" href="#basics" style="text-decoration:none">כל הפרקים</a></div></div>`;
+          <div class="btns"><a class="btn" id="go" href="${nx ? '#l-' + nx.id : '#x-x1'}" style="text-decoration:none">${nx ? 'לפרק הבא' : 'לתרגול טקסט שלם'}</a><button class="btn line" id="back">חזור על הפרק</button><a class="btn line" href="#basics" style="text-decoration:none">כל הפרקים</a></div></div>`;
         $('#back').onclick = () => guided(t); $('#go').focus({ preventScroll: true });
         return;
       }
@@ -507,6 +508,35 @@
     $('#next').onclick = () => guided(t, i + 1);
     if (i) $('#back').onclick = () => guided(t, i - 1);
   }
+  // ================= a whole text: circle one of two options at every point =================
+  function wholeText(x) {
+    const items = [];
+    const html = x.p.map(p => `<p>${p.split(/\{(.+?)\}/).map((s, i) => {
+      if (i % 2 === 0) return esc(s);
+      const [a, b, e] = s.split('|'), n = items.push({ a, e }) - 1;
+      return `<span class="pick" role="group" aria-label="${n + 1}"><sup>${n + 1}</sup>${shuffle([a, b]).map(o => `<button aria-pressed="false" data-n="${n}">${esc(o)}</button>`).join(' / ')}</span>`;
+    }).join('')}</p>`).join('');
+    app.innerHTML = `<div class="run"><div class="run-top"><a class="quit" href="#grammar">✕ יציאה</a></div><h1 class="g-title" dir="ltr">${esc(x.name)}</h1>
+      <p class="instr">קרא קודם את כל הטקסט, ואז לחץ על התשובה הנכונה בכל מקום. <a href="#l-b7">איך פותרים?</a></p>
+      <div class="text" dir="ltr">${html}</div><div id="res" aria-live="polite"></div><div class="btns"><button class="btn" id="check" disabled>בדיקה</button></div></div>`;
+    $$('.pick button').forEach(b => b.onclick = () => {
+      $$(`[data-n="${b.dataset.n}"]`).forEach(o => o.setAttribute('aria-pressed', o === b));
+      items[b.dataset.n].v = b.textContent;
+      $('#check').disabled = items.some(q => !q.v);
+    });
+    $('#check').onclick = () => {
+      $$('.pick button').forEach(b => { const q = items[b.dataset.n]; b.disabled = true; if (b.textContent === q.a) b.classList.add('good'); else if (b.textContent === q.v) b.classList.add('wrong'); });
+      const bad = items.filter(q => q.v !== q.a), right = items.length - bad.length, nx = TEXTS[(TEXTS.indexOf(x) + 1) % TEXTS.length];
+      S.texts[x.id] = Math.max(S.texts[x.id] || 0, Math.round(100 * right / items.length));
+      S.days[dayKey()] = (S.days[dayKey()] || 0) + items.length; save(); tone(!bad.length);
+      const list = l => `<div class="review">${l.map(q => `<div><b>${items.indexOf(q) + 1}. ${auto(q.a)}</b><div>${rich(q.e)}</div></div>`).join('')}</div>`;
+      $('#res').innerHTML = `<h2>${right} מתוך ${items.length} נכונות</h2>${bad.length ? list(bad) : ''}${right ? `<details><summary>${bad.length ? 'הסבר לתשובות הנכונות שלך' : 'למה אלה התשובות?'}</summary>${list(items.filter(q => q.v === q.a))}</details>` : ''}`;
+      $('.run > .btns').innerHTML = `<a class="btn" href="#x-${nx.id}" style="text-decoration:none">לטקסט הבא</a><button class="btn line" id="again">נסה שוב</button>`;
+      $('#again').onclick = () => wholeText(x);
+      $('#res').scrollIntoView({ block: 'start' });
+    };
+    window.scrollTo(0, 0);
+  }
   function exam() {
     app.innerHTML = `<div class="page lesson"><h1>מבחן לדוגמה</h1><p class="lead">40 שאלות: 20 באוצר מילים (כולל Bonus Words), 10 ב־Present Perfect ו־10 ב־Relative Clauses. אין רמזים ואין תיקון באמצע. בסוף תקבל ציון והסבר לכל טעות.</p>
       <button class="btn" id="go">התחל מבחן</button>
@@ -515,7 +545,7 @@
   }
 
   function topbar(h) {
-    const cur = /^#([tl]-|basics)/.test(h) ? '#grammar' : h === '#words' || h === '#match' ? '#vocab' : h;
+    const cur = /^#([tlx]-|basics)/.test(h) ? '#grammar' : h === '#words' || h === '#match' ? '#vocab' : h;
     $('#top').innerHTML = `<div class="bar"><span class="brand">סוכן סמוי</span><nav aria-label="ראשי">${[['#home', 'בית'], ['#vocab', 'מילים'], ['#grammar', 'דקדוק'], ['#exam', 'מבחן']].map(([a, b]) => `<a href="${a}" ${cur === a ? 'aria-current="page"' : ''}>${b}</a>`).join('')}</nav>
       <div class="tools"><span>יחידה 2</span><button class="mute" aria-pressed="${S.mute}" aria-label="${S.mute ? 'הפעל צלילים' : 'השתק צלילים'}" title="${S.mute ? 'הפעל צלילים' : 'השתק צלילים'}">${S.mute ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path d="M16 9l6 6m0-6l-6 6" stroke="currentColor" stroke-width="2"/></svg>' : ICON}</button></div></div>`;
     $('.mute').onclick = () => { S.mute = !S.mute; save(); topbar(location.hash || '#home'); };
@@ -529,6 +559,7 @@
     if (h === '#match') return matchGame();
     if (h.startsWith('#l-') && chapterBy(h.slice(3))) return guided(chapterBy(h.slice(3)));
     if (h.startsWith('#l-') && topicBy[h.slice(3)]) return guided(topicBy[h.slice(3)]);
+    const tx = TEXTS.find(x => h === '#x-' + x.id); if (tx) return wholeText(tx);
     if (h.startsWith('#t-') && topicBy[h.slice(3)]) topic(topicBy[h.slice(3)]);
     else (({ '#vocab': vocab, '#grammar': grammar, '#words': words, '#basics': basics, '#exam': exam })[h] || home)();
     window.scrollTo(0, 0);

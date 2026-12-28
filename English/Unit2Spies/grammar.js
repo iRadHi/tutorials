@@ -241,7 +241,8 @@
       'Past Simple: הפעולה נגמרה, ואומרים מתי: yesterday, last week, in 2019, two days ago, when I was six.',
       'Present Perfect: לא אומרים מתי בדיוק, או שזה עדיין קשור לעכשיו: ever, never, already, yet, since, for (ועדיין נמשך).',
       'הבדיקה המהירה: יש במשפט תשובה לשאלה "מתי זה קרה"? אם כן, Past Simple.',
-      'שים לב: since 2019 → Present Perfect, אבל in 2019 → Past Simple.'],
+      'שים לב: since 2019 → Present Perfect, אבל in 2019 → Past Simple.',
+      'בתוך סיפור על העבר נשארים ב־Past Simple גם בלי מילת זמן. הסימנים ever since, since then, so far מחזירים ל־Present Perfect.'],
     ex: [['Spies have used many codes over the years.', 'לאורך השנים, בלי זמן מדויק.'], ['Spies used a special code during WWI.', 'זמן מוגדר שהסתיים.']],
     trap: ['I have seen him yesterday.', 'I saw him yesterday.', 'yesterday אומר בדיוק מתי, ולכן אסור have.'],
     q: [
@@ -277,6 +278,9 @@
       B('בנה משפט: הוא תרגם את הספר בשנה שעברה.', ['He translated the book last year', 'Last year he translated the book'], PAST('last year')),
       B('בנה משפט: הממשלה כבר אישרה את התוכנית.', 'The government has already confirmed the plan', PP('already, בלי זמן מדויק,')),
       B('בנה משפט: הסוכן נעלם לפני שלושה ימים.', ['The agent disappeared three days ago', 'Three days ago the agent disappeared'], PAST('three days ago')),
+      C('In 2016 a family moved into the old house. They ___ very friendly.', 'seemed|have seemed', 'המשפט ממשיך את הסיפור על 2016, ולכן Past Simple גם בלי מילת זמן.'),
+      C('My uncle moved to Spain in 2008. He ___ there ever since.', 'has lived|lived', PP('ever since = מאז ועד עכשיו,')),
+      C('They had a big fight last year. They ___ since then.', 'haven’t spoken|didn’t speak', PP('since then = מאז ועד עכשיו,')),
     ] },
 
   { id: 'pp6', group: 'pp', name: 'הכי… שאי פעם, וכמה פעמים', en: 'the best … ever · three times',
@@ -355,7 +359,8 @@
       'where למקומות: the restaurant where we ate.',
       'when לזמנים: the day when we met. מתאים אחרי day, year, time, summer, October.',
       'הבדיקה: תסתכל על המילה שלפני החסר. עיר, קיבוץ, חדר, בית ספר? where. יום, שנה, חודש? when.',
-      'אם אחרי החסר בא מיד פועל והמקום עצמו עושה את הפעולה, צריך which: a city which attracts tourists.'],
+      'אם אחרי החסר בא מיד פועל והמקום עצמו עושה את הפעולה, צריך which: a city which attracts tourists.',
+      'when הוא גם "כאשר": We were shocked when we heard the news.'],
     ex: [['London is a city where it rains a lot.', 'לונדון היא עיר שבה יורד הרבה גשם.'], ['I will always remember the time when we went swimming in the lake.', 'תמיד אזכור את הפעם שבה שחינו באגם.']],
     trap: ['the kibbutz when he was born', 'the kibbutz where he was born', 'kibbutz הוא מקום → where, גם אם המשפט מדבר על העבר.'],
     q: [
@@ -389,6 +394,9 @@
       B('בנה משפט: זה החדר שבו הם החביאו את הקוד.', 'This is the room where they hid the code', WHERE('the room')),
       B('בנה משפט: יום ראשון הוא היום שבו מתחיל בית הספר.', ['Sunday is the day when school starts'], WHEN('the day')),
       B('בנה משפט: אני זוכר את השנה שבה עברנו לכאן.', 'I remember the year when we moved here', WHEN('the year')),
+      P('The boys were shocked ___ they heard the truth.', 'when', 'when = כאשר. הם היו בהלם ברגע ששמעו את האמת.'),
+      P('You can see the stars ___ it gets dark.', 'when', 'when = כאשר. רואים כוכבים כשמחשיך.'),
+      P('Let’s meet at the café ___ is next to the bank.', 'which', 'אחרי החסר בא מיד פועל (is), ולכן which ולא where.'),
     ] },
 
   { id: 'r3', group: 'rc', name: 'whose: של מי?', en: 'whose',
@@ -429,7 +437,7 @@
       B('בנה משפט: זו המורה שהמכונית שלה התקלקלה.', 'This is the teacher whose car broke down', WHOSE('the teacher', 'car')),
     ] },
 
-  { id: 'r4', group: 'rc', name: 'כל מילות היחס יחד', en: 'who · which · when · where · whose',
+  { id: 'r4', group: 'rc', name: 'כל מילות הזיקה יחד', en: 'who · which · when · where · whose',
     lesson: [
       'שני צעדים. קודם מסתכלים על מה שלפני החסר: אדם? דבר? זמן? מקום?',
       'אחר כך מסתכלים על מה שאחרי החסר: אם בא מיד שם עצם ששייך למילה הקודמת, זה whose.',
@@ -462,9 +470,9 @@
       C('I’ll never forget the teacher ___.', 'who taught me to read|which taught me to read|when taught me to read|where taught me to read', WHO('the teacher')),
       C('We visited the museum ___.', 'where the painting was stolen|who the painting was stolen|whose the painting was stolen|when the painting was stolen', WHERE('the museum')),
       C('I met a man ___.', 'whose brother is a firefighter|which brother is a firefighter|who brother is a firefighter|where brother is a firefighter', WHOSE('a man', 'brother')),
-      T('השלם מילת יחס (who / which / when / where / whose): The hospital ___ I was born is in Haifa.', 'where', WHERE('The hospital')),
-      T('השלם מילת יחס (who / which / when / where / whose): The boy ___ bike was stolen walked home.', 'whose', WHOSE('The boy', 'bike')),
-      T('השלם מילת יחס (who / which / when / where / whose): I miss the days ___ we played outside.', 'when', WHEN('the days')),
+      T('השלם מילת זיקה (who / which / when / where / whose): The hospital ___ I was born is in Haifa.', 'where', WHERE('The hospital')),
+      T('השלם מילת זיקה (who / which / when / where / whose): The boy ___ bike was stolen walked home.', 'whose', WHOSE('The boy', 'bike')),
+      T('השלם מילת זיקה (who / which / when / where / whose): I miss the days ___ we played outside.', 'when', WHEN('the days')),
       X('The kids *whose* live here are noisy.', 'who', 'אחרי החסר בא פועל (live), לא שם עצם → who.'),
       X('The beach *when* we swim is clean.', 'where', WHERE('The beach')),
       X('I lost the ring *where* my grandma gave me.', 'which', WHICH('the ring')),
@@ -474,7 +482,7 @@
   { id: 'r5', group: 'rc', name: 'מחברים שני משפטים', en: 'Combine the sentences',
     lesson: [
       'שלב 1: מוצאים במשפט השני את המילה שחוזרת על משהו מהמשפט הראשון (he, it, there, his…).',
-      'שלב 2: מוחקים אותה ושמים במקומה את מילת היחס.',
+      'שלב 2: מוחקים אותה ושמים במקומה את מילת הזיקה.',
       'שלב 3: שמים את הפסוקית צמוד למילה שהיא מתארת. לפעמים זה באמצע המשפט!',
       'במה מחליפים? he / she / they → who · it → which · there → where · then → when · his / her / their → whose.'],
     ex: [['Jackie Chan is an actor who is the star of the movie The Spy Next Door.', 'He is the star → who is the star'], ['The girl who won is my sister.', 'The girl is my sister. She won.']],
