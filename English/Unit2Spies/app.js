@@ -127,7 +127,7 @@
   function GQ(q) {
     let text = q.q, instr = LABEL[q.k];
     if (isTask(text)) { const i = text.indexOf(':'); instr = q.k === 'c' ? 'איזה משפט מחבר נכון את שני המשפטים?' : text.slice(0, i); text = text.slice(i + 1).trim(); }
-    if (q.k === 't' && /\(/.test(text) && !topicBy[q.topic].drill) instr = q.topic === 'pp5' ? 'השלם ב־Past Simple או ב־Present Perfect' : 'השלם ב־Present Perfect';
+    if (q.k === 't' && /\(/.test(text) && q.topic !== 'pp7' && !topicBy[q.topic].drill) instr = q.topic === 'pp5' ? 'השלם ב־Past Simple או ב־Present Perfect' : 'השלם ב־Present Perfect';
     if (topicBy[q.topic].drill) instr = `כתוב את הצורה השלישית (V3) של ${q.q.split(' ')[0]}`;
     return { k: q.k, id: q.id, topic: q.topic, instr, q: text, o: q.o && (q.fixed ? q.o : shuffle(q.o)), pron: q.fixed, a: q.a, fix: q.fix, e: q.e };
   }
@@ -433,7 +433,7 @@
   }
   function basics() {
     const next = BASICS.find(c => !S.lessons[c.id]) || BASICS[0];
-    app.innerHTML = `<div class="page lesson"><h1>${rich('Present Perfect')} מההתחלה</h1><p class="lead">חמישה פרקים קצרים, בלי להניח שאתה יודע משהו. אחרי כל רעיון יש שאלה אחת, ואם טעית תקבל רמז.</p>
+    app.innerHTML = `<div class="page lesson"><h1>${rich('Present Perfect')} מההתחלה</h1><p class="lead">שישה פרקים קצרים, בלי להניח שאתה יודע משהו. אחרי כל רעיון יש שאלה אחת, ואם טעית תקבל רמז.</p>
       <div class="btns" style="margin-bottom:30px"><a class="btn" href="#l-${next.id}" style="text-decoration:none">${BASICS.every(c => S.lessons[c.id]) ? 'לעבור שוב מההתחלה' : BASICS.some(c => S.lessons[c.id]) ? 'המשך' : 'התחל'}</a></div>
       <div class="rows">${BASICS.map((c, i) => `<a class="row" href="#l-${c.id}"><span><b>${i + 1}. ${rich(c.name)}</b><small>${c.s.length} מסכים</small></span><span class="pct">${S.lessons[c.id] ? 'הושלם ✓' : ''}</span></a>`).join('')}</div></div>`;
   }

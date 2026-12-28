@@ -16,6 +16,8 @@
   const FOR = s => `${s} = כמה זמן זה נמשך, ולכן for.`;
   const SINCE = s => `${s} = נקודת ההתחלה, ולכן since.`;
   const PAST = s => `${s} אומר בדיוק מתי זה קרה, ולכן Past Simple.`;
+  const V2 = v => `משפט רגיל בעבר, עם זמן מדויק ובלי מילת עזר, ולכן V2: ${v}.`;
+  const DID = (d, v) => `אחרי ${d} תמיד V1, כי did כבר מסמן עבר: ${v}.`;
   const PP = s => `${s} ולכן Present Perfect.`;
   const WHO = s => `${s} = אדם, ולכן who.`;
   const WHICH = s => `${s} = דבר או בעל חיים, ולכן which.`;
@@ -188,6 +190,50 @@
       B('בנה משפט: כבר ארזתי את המתנה.', 'I have already wrapped the present', 'already בא בין have ל־V3. wrap → wrapped.'),
       B('בנה שאלה: האם אי פעם קראת רומן באנגלית?', 'Have you ever read a novel in English ?', 'Have + נושא + ever + V3.'),
       B('בנה משפט: הם אף פעם לא ניצחו.', 'They have never won', 'have + never + V3, בלי not.'),
+    ] },
+
+  { id: 'pp7', group: 'pp', name: 'V1, V2 או V3?', en: 'went · didn’t go · has gone',
+    lesson: [
+      'Past Simple, משפט רגיל: V2 לבד. למשל He went.',
+      'Past Simple, שלילה ושאלה: did או didn’t, ואחריהם V1. למשל He didn’t go.',
+      'Present Perfect: have או has, ואחריהם V3. למשל He has gone.',
+      'V3 אף פעם לא מופיע ב־Past Simple, ואף פעם לא עומד לבד.',
+      'was / were לא צריכים did: He wasn’t here. Were you there?'],
+    ex: [['She saw the spy yesterday.', 'V2: משפט רגיל בעבר.'], ['She didn’t see the spy.', 'V1: אחרי didn’t.'], ['She has seen the spy.', 'V3: אחרי has.']],
+    trap: ['He didn’t went home.', 'He didn’t go home.', 'did כבר מסמן עבר, ולכן הפועל חוזר ל־V1.'],
+    q: [
+      C('The spy didn’t ___ the code last night.', 'break|broke|broken', DID('didn’t', 'break')),
+      C('The spy ___ the code last night.', 'broke|break|broken', V2('broke')),
+      C('The spy has ___ the code.', 'broken|broke|break', V3('break – broke – broken')),
+      C('Did you ___ your grandparents last weekend?', 'visit|visited|visiting', DID('Did', 'visit')),
+      C('We ___ our grandparents last weekend.', 'visited|visit|have visited', V2('visited')),
+      C('Where did they ___ the money?', 'hide|hid|hidden', DID('did', 'hide')),
+      C('Where have they ___ the money?', 'hidden|hid|hide', V3('hide – hid – hidden')),
+      C('Noa ___ a strange noise an hour ago.', 'heard|hear|has heard', V2('heard')),
+      C('I ___ my lunch, so I was hungry all day yesterday.', 'didn’t bring|didn’t brought|haven’t brought', 'yesterday אומר מתי, ולכן Past Simple. ' + DID('didn’t', 'bring')),
+      C('She hasn’t ___ to my message yet.', 'replied|reply|replies', 'אחרי hasn’t בא V3. reply הוא פועל רגיל: replied.'),
+      C('___ you ___ the news this morning at seven?', 'Did … hear|Did … heard|Have … hear', 'at seven הוא זמן מדויק, ולכן Past Simple. ' + DID('Did', 'hear')),
+      C('___ you ever ___ in a tent?', 'Have … slept|Did … slept|Have … sleep', 'ever בלי זמן מדויק, ולכן Present Perfect: Have + V3 (slept).'),
+      C('The guards ___ at the gate last night.', 'weren’t|didn’t be|haven’t been', 'be לא משתמש ב־did. בעבר: weren’t.'),
+      T('He didn’t ___ (tell) us the truth yesterday.', 'tell', DID('didn’t', 'tell')),
+      T('He ___ (tell) us the truth yesterday.', 'told', V2('told')),
+      T('He has never ___ (tell) us the truth.', 'told', V3('tell – told – told')),
+      T('Did the police ___ (find) the car last week?', 'find', DID('Did', 'find')),
+      T('The police ___ (find) the car last week.', 'found', V2('found')),
+      T('I ___ (take) this photo two years ago.', 'took', V2('took')),
+      T('Who has ___ (take) my pen?', 'taken', V3('take – took – taken')),
+      T('What time did the lesson ___ (begin)?', 'begin', DID('did', 'begin')),
+      T('We didn’t ___ (know) the answer in the last test.', 'know', DID('didn’t', 'know')),
+      T('I have ___ (know) Yael since first grade.', 'known', V3('know – knew – known')),
+      T('Dad ___ (drive) us to the airport last Friday.', 'drove', V2('drove')),
+      X('She didn’t *bought* the red dress.', 'buy', DID('didn’t', 'buy')),
+      X('Did you *spoke* to the teacher yesterday?', 'speak', DID('Did', 'speak')),
+      X('I *seen* your brother at the mall yesterday.', 'saw', 'V3 לא עומד לבד. משפט רגיל בעבר: V2, כלומר saw.'),
+      X('They have *flew* to Rome three times.', 'flown', V3('fly – flew – flown')),
+      X('What did he *said* to you last night?', 'say', DID('did', 'say')),
+      X('We haven’t *chose* a name for the dog yet.', 'chosen', V3('choose – chose – chosen')),
+      B('בנה משפט: היא לא מצאה את המפתחות.', 'She didn’t find the keys', 'נושא + didn’t + V1 + מושא.'),
+      B('בנה משפט: מתי הם עזבו את המסיבה?', 'When did they leave the party', 'מילת שאלה + did + נושא + V1.'),
     ] },
 
   { id: 'pp5', group: 'pp', name: 'Present Perfect או Past Simple?', en: 'have used / used',
