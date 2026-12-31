@@ -256,11 +256,13 @@ function askQ() {
   h += '</div><div id="fb"></div></div><div class="qbuddy"><img id="qb" src="' + mon(S.buddy || 'shushi') + '" alt=""></div></div>';
   show(h, function () {
     bindTop(function () { if (Q.mode === 'topic') topicScreen(Q.topic, 'learn'); else if (Q.mode === 'drill') drillScreen(); else home(); });
+    centerMarked();
     $$('.opt').forEach(function (b) { b.onclick = function () { answer(+b.dataset.i); }; });
     if (q.t === 'tap') $$('.pe').forEach(function (b) { b.onclick = function () { answer(b.dataset.s); }; });
     if (q.t === 'num') { var inp = $('#num'); if (!q.lit) inp.focus(); $('#chk').onclick = function () { answer(inp.value); }; inp.onkeydown = function (e) { if (e.key === 'Enter') answer(inp.value); }; }
   });
 }
+function centerMarked() { $$('.ptfig .ptw').forEach(function (w) { var m = $('.hl', w); if (m) w.scrollLeft = m.offsetLeft - w.clientWidth / 2; }); } // phones: scroll to the marked element
 function parseNum(s) { s = String(s).replace(/[−–]/g, '-').replace(',', '.').replace(/[^0-9.\-]/g, ''); return s === '' || s === '-' ? NaN : parseFloat(s); }
 function answer(v) {
   var q = Q.qs[Q.i]; if (q._done) return;
@@ -323,7 +325,7 @@ function results() {
     h += '<div class="nav"><button class="btn ghost" id="r1">לדף הבית</button><button class="btn sun" id="r2">מבחן חדש ↻</button></div></div>';
   }
   show(topbar('תוצאות', true) + '<div class="wrap">' + h + '</div>', function () {
-    bindTop(home);
+    bindTop(home); centerMarked();
     if (won) { Snd.win(); confetti(); } else if (Q.mode === 'challenge') Snd.lose(); else Snd.star(0);
     $$('.rstars img').forEach(function (im, i) { im.style.animationDelay = (i * .25) + 's'; im.classList.add('popin'); });
     $('#r1').onclick = function () { Snd.tap(); if (Q.mode === 'topic') topicScreen(Q.topic, 'learn'); else if (Q.mode === 'drill') drillScreen(); else home(); };

@@ -21,26 +21,26 @@ var Z_GENS = [
   function () { var e = P(COMMON); return { t: 'num', q: 'כמה <b>אלקטרונים</b> יש באטום <b>ניטרלי</b> של ' + e.n + '?', fig: tile(e.s, { big: 1 }), a: e.z, u: '', e: 'באטום ניטרלי מספר האלקטרונים שווה למספר הפרוטונים: ' + e.z + '.' }; },
   function () { var e = P(EL.slice(0, 20)); return { t: 'mc', q: 'בגרעין של אטום יש <b>' + e.z + '</b> פרוטונים. איזה יסוד זה?', wide: 1, o: [tile(e.s)].concat(SH(EL.slice(0, 20)).filter(function (x) { return x !== e; }).slice(0, 3).map(function (x) { return tile(x.s); })), e: 'מחפשים את המשבצת עם המספר האטומי ' + e.z + ': ' + nm(e) + '.' }; },
   function () { var e = P(EL.slice(2, 20)); return { t: 'tap', q: 'לחצו על היסוד שבאטום הניטרלי שלו יש <b>' + e.z + ' אלקטרונים</b>.', ok: [e.s], e: 'אטום ניטרלי: אלקטרונים = פרוטונים = המספר האטומי. ' + e.z + ' הוא ' + nm(e) + '.' }; },
-  function () { var e = P(EL.slice(2, 19)); return { t: 'mc', q: 'איזה יסוד בא בטבלה <b>מיד אחרי</b> ' + nm(e) + '?', fig: ptMini(function (x) { return x.s === e.s ? '#FFC940' : ''; }), o: [EL[e.z].n].concat(others(names(EL.slice(0, 22)), [EL[e.z].n, e.n], 3)), e: 'היסודות מסודרים לפי מספר אטומי עולה: אחרי ' + e.z + ' בא ' + (e.z + 1) + ' – ' + nm(EL[e.z]) + '.' }; }
+  function () { var e = P(EL.slice(2, 19)); return { t: 'mc', q: 'איזה יסוד בא בטבלה <b>מיד אחרי</b> ' + nm(e) + '?', fig: ptFig(function (x) { return x.s === e.s ? '#FFC940' : ''; }), o: [EL[e.z].n].concat(others(names(EL.slice(0, 22)), [EL[e.z].n, e.n], 3)), e: 'היסודות מסודרים לפי מספר אטומי עולה: אחרי ' + e.z + ' בא ' + (e.z + 1) + ' – ' + nm(EL[e.z]) + '.' }; }
 ];
 /* ---------- rows and columns ---------- */
 var LOCS = MAIN.filter(function (e) { return e.row <= 5; });
 var LOC_GENS = [
   function () { var e = P(LOCS); return { t: 'tap', q: 'לחצו על היסוד שנמצא ב<b>שורה ' + e.row + '</b> וב<b>טור ' + e.col + '</b>.', ok: [e.s], e: 'שורה (מחזור) ' + e.row + ', טור (משפחה) ' + e.col + ': ' + nm(e) + '.' }; },
-  function () { var e = P(LOCS); return { t: 'num', q: 'באיזו <b>שורה</b> (מחזור) נמצא ' + nm(e) + '?', fig: ptMini(function (x) { return x.s === e.s ? '#FFC940' : ''; }), a: e.row, u: '', e: 'שורה = אופקית. סופרים מלמעלה למטה: ' + e.n + ' בשורה ' + e.row + '.' }; },
-  function () { var e = P(LOCS); return { t: 'num', q: 'באיזה <b>טור</b> (משפחה) נמצא ' + nm(e) + '? השתמשו במספרים שמעל הטבלה.', fig: ptMini(function (x) { return x.s === e.s ? '#FFC940' : ''; }), a: e.col, u: '', e: 'טור = אנכי. ' + e.n + ' בטור ' + e.col + '.' }; },
+  function () { var e = P(LOCS); return { t: 'num', q: 'באיזו <b>שורה</b> (מחזור) נמצא ' + nm(e) + '?', fig: ptFig(function (x) { return x.s === e.s ? '#FFC940' : ''; }), a: e.row, u: '', e: 'שורה = אופקית. סופרים מלמעלה למטה: ' + e.n + ' בשורה ' + e.row + '.' }; },
+  function () { var e = P(LOCS); return { t: 'num', q: 'באיזה <b>טור</b> (משפחה) נמצא ' + nm(e) + '? השתמשו במספרים שמעל הטבלה.', fig: ptFig(function (x) { return x.s === e.s ? '#FFC940' : ''; }), a: e.col, u: '', e: 'טור = אנכי. ' + e.n + ' בטור ' + e.col + '.' }; },
   function () { // same column -> similar properties
     var e = P(LOCS.filter(function (x) { return x.s !== 'H' && x.row > 1; })), s = MAIN.filter(function (x) { return x.col === e.col && x.s !== e.s && x.s !== 'H'; }), r = P(s);
-    return { t: 'mc', q: 'לאיזה יסוד יש תכונות <b>דומות</b> ל' + nm(e) + '?', fig: ptMini(function (x) { return x.s === e.s ? '#FFC940' : ''; }), o: [nm(r)].concat(others(nms(MAIN.filter(function (x) { return x.col !== e.col && x.row <= 5; })), [], 3)), e: r.n + ' נמצא באותו טור (' + e.col + '). יסודות באותו טור הם משפחה כימית – יש להם תכונות דומות.' };
+    return { t: 'mc', q: 'לאיזה יסוד יש תכונות <b>דומות</b> ל' + nm(e) + '?', fig: ptFig(function (x) { return x.s === e.s ? '#FFC940' : ''; }), o: [nm(r)].concat(others(nms(MAIN.filter(function (x) { return x.col !== e.col && x.row <= 5; })), [], 3)), e: r.n + ' נמצא באותו טור (' + e.col + '). יסודות באותו טור הם משפחה כימית – יש להם תכונות דומות.' };
   },
   function () { var r = P([2, 3, 4, 5]), a = MAIN.filter(function (x) { return x.row === r; }), p = SH(a), w = P(MAIN.filter(function (x) { return x.row !== r && x.col === p[0].col && x.s !== 'H'; }));
-    return { t: 'mc', q: 'איזה יסוד נמצא <b>באותו מחזור</b> עם ' + nm(p[0]) + '?', fig: ptMini(function (x) { return x.s === p[0].s ? '#FFC940' : ''; }), o: [nm(p[1]), nm(w)].concat(others(nms(MAIN.filter(function (x) { return x.row !== r && x.s !== w.s; })), [], 2)), e: 'מחזור = שורה. ' + p[0].n + ' ו' + p[1].n + ' בשורה ' + r + '. ' + w.n + ' נמצא איתו באותו <b>טור</b>, לא באותה שורה.' }; }
+    return { t: 'mc', q: 'איזה יסוד נמצא <b>באותו מחזור</b> עם ' + nm(p[0]) + '?', fig: ptFig(function (x) { return x.s === p[0].s ? '#FFC940' : ''; }), o: [nm(p[1]), nm(w)].concat(others(nms(MAIN.filter(function (x) { return x.row !== r && x.s !== w.s; })), [], 2)), e: 'מחזור = שורה. ' + p[0].n + ' ו' + p[1].n + ' בשורה ' + r + '. ' + w.n + ' נמצא איתו באותו <b>טור</b>, לא באותה שורה.' }; }
 ];
 /* ---------- metals ---------- */
 var CLEARM = 'Li Na Mg Al K Fe Cu Ag Au Hg'.split(' ').map(function (s) { return BY[s]; });
 var CLEARN = 'H He C N O F Ne S Cl Ar Br I'.split(' ').map(function (s) { return BY[s]; });
 var METAL_GENS = [
-  function () { var m = Math.random() < .5, e = P(m ? CLEARM : CLEARN); return { t: 'mc', q: nm(e) + ' – מתכת או אל־מתכת? היעזרו במקום שלו בטבלה.', fig: ptMini(function (x) { return x.s === e.s ? '#FFC940' : ''; }), o: m ? ['מתכת', 'אל־מתכת'] : ['אל־מתכת', 'מתכת'], e: e.s === 'H' ? 'מימן הוא יוצא דופן: הוא בצד שמאל, אבל הוא אל־מתכת.' : m ? 'מתכות נמצאות במרכז ובצד שמאל של הטבלה.' : 'אל־מתכות נמצאות בצד ימין של הטבלה.' }; },
+  function () { var m = Math.random() < .5, e = P(m ? CLEARM : CLEARN); return { t: 'mc', q: nm(e) + ' – מתכת או אל־מתכת? היעזרו במקום שלו בטבלה.', fig: ptFig(function (x) { return x.s === e.s ? '#FFC940' : ''; }), o: m ? ['מתכת', 'אל־מתכת'] : ['אל־מתכת', 'מתכת'], e: e.s === 'H' ? 'מימן הוא יוצא דופן: הוא בצד שמאל, אבל הוא אל־מתכת.' : m ? 'מתכות נמצאות במרכז ובצד שמאל של הטבלה.' : 'אל־מתכות נמצאות בצד ימין של הטבלה.' }; },
   function () { var m = Math.random() < .5, a = m ? CLEARM : CLEARN, b = m ? CLEARN : CLEARM, e = P(a); return { t: 'mc', q: 'איזה מהיסודות הבאים הוא <b>' + (m ? 'מתכת' : 'אל־מתכת') + '</b>?', o: [e.n].concat(others(names(b), [], 3)), e: nm(e) + ' הוא ' + (m ? 'מתכת. שאר האפשרויות הן אל־מתכות.' : 'אל־מתכת. שאר האפשרויות הן מתכות.') }; },
   function () { var m = Math.random() < .5, r = P(m ? [3, 4, 5] : [2, 3]), ok = EL.filter(function (e) { return e.row === r && !e.block && e.metal === m && !e.half; }); return { t: 'tap', q: 'לחצו על <b>' + (m ? 'מתכת' : 'אל־מתכת') + '</b> כלשהי ב<b>שורה ' + r + '</b>.', ok: ok.map(function (e) { return e.s; }), e: (m ? 'מתכות' : 'אל־מתכות') + ' בשורה ' + r + ': ' + ok.map(function (e) { return e.n; }).join(', ') + '.' }; },
   function () { // unknown substance
@@ -51,7 +51,7 @@ var METAL_GENS = [
 /* ---------- families ---------- */
 var FK = ['alk', 'hal', 'nob'];
 var FAM_GENS = [
-  function () { var f = P(FK), e = P(inFam(f)); return { t: 'mc', q: 'לאיזו משפחה שייך ' + nm(e) + '?', fig: ptMini(function (x) { return x.s === e.s ? '#FFC940' : ''; }), o: [FAM[f].n].concat(FK.filter(function (k) { return k !== f; }).map(function (k) { return FAM[k].n; })), e: 'טור ' + FAM[f].col + ' = ' + FAM[f].n + ': ' + names(inFam(f)).join(', ') + '.' }; },
+  function () { var f = P(FK), e = P(inFam(f)); return { t: 'mc', q: 'לאיזו משפחה שייך ' + nm(e) + '?', fig: ptFig(function (x) { return x.s === e.s ? '#FFC940' : ''; }), o: [FAM[f].n].concat(FK.filter(function (k) { return k !== f; }).map(function (k) { return FAM[k].n; })), e: 'טור ' + FAM[f].col + ' = ' + FAM[f].n + ': ' + names(inFam(f)).join(', ') + '.' }; },
   function () { var f = P(FK); return { t: 'tap', q: 'לחצו על יסוד כלשהו ממשפחת <b>' + FAM[f].n + '</b>.', ok: inFam(f).map(function (e) { return e.s; }), e: FAM[f].n + ' נמצאים בטור ' + FAM[f].col + ': ' + names(inFam(f)).join(', ') + '.' + (f === 'alk' ? ' (מימן בטור 1, אבל לא שייך למשפחה!)' : '') }; },
   function () { var f = P(FK), e = P(inFam(f).filter(function (x) { return x.row > 1; })); return { t: 'tap', q: 'לחצו על <b>' + FAM[f].one + '</b> שנמצא/ת ב<b>שורה ' + e.row + '</b>.', ok: [e.s], e: nm(e) + ' – טור ' + FAM[f].col + ', שורה ' + e.row + '.' }; },
   function () { var f = P(FK), a = SH(inFam(f)).slice(0, 3), w = P(MAIN.filter(function (x) { return x.fam !== f && x.s !== 'H' && x.row <= 5; })); return { t: 'mc', q: 'מי <b>יוצא הדופן</b> – לא שייך לאותה משפחה כמו האחרים?', o: [nm(w)].concat(nms(a)), e: names(a).join(', ') + ' הם ' + FAM[f].n + ' (טור ' + FAM[f].col + '). ' + w.n + ' נמצא בטור ' + w.col + '.' }; },
@@ -71,7 +71,6 @@ var COMP_GENS = [
   function () { var k = P(MOLK.filter(function (k) { return MOLS[k].type === 'comp'; })), m = MOLS[k], r = m.kinds.map(function (s) { return BY[s].n; }).join(' ו'); var w = SH(MOLK.filter(function (j) { return MOLS[j].kinds.slice().sort().join() !== m.kinds.slice().sort().join(); })).map(function (j) { return MOLS[j].kinds.map(function (s) { return BY[s].n; }).join(' ו'); }); return { t: 'mc', q: 'מאילו יסודות בנויה התרכובת ' + m.n + ' – ' + m.f + '?', o: [r].concat(others(w, [r], 3)), fig: mol(k, 190), e: 'לפי האיור: ' + m.kinds.map(function (s) { return sy(s) + ' = ' + BY[s].n; }).join(', ') + '.' }; }
 ];
 
-function hlFam(f) { return ptMini(function (e) { return e.fam === f ? '#FFC940' : ''; }); }
 
 /* =========================================================
    SCIENCE LITERACY: text / table / graph + questions

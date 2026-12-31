@@ -47,7 +47,7 @@ function tile(s, o) {
 }
 function tileCol(e) { return e.fam ? FAM[e.fam].c : e.metal ? '#C77B1B' : '#3F9142'; }
 
-/* full table, tappable.  o.color: 'none' | 'metal' | 'fam'; o.names: show names; o.noNum: hide row/column numbers */
+/* full table, tappable.  o.color: 'none' | 'metal' | 'fam'; o.names: show names; o.pick(e): colour for a marked element, the table is then only a picture */
 function ptable(o) {
   o = o || {};
   var h = '<div class="ptw"><div class="pt ' + (o.names ? 'names' : '') + '">';
@@ -55,14 +55,16 @@ function ptable(o) {
   for (var r = 1; r <= 7; r++) h += '<div class="pth" data-r="1" style="grid-column:1;grid-row:' + (r + 1) + '">' + r + '</div>';
   h += '<div class="ptx" style="grid-row:7;grid-column:4">57–71</div><div class="ptx" style="grid-row:8;grid-column:4">89–103</div><div class="ptgap" style="grid-row:9;grid-column:1"></div>';
   EL.forEach(function (e) {
-    var gr = e.block ? e.row + 4 : e.row + 1, bg = o.color === 'metal' ? (e.metal ? '#F6A04D' : '#A5D34F') : o.color === 'fam' ? (e.fam ? FAM[e.fam].c : '') : '';
-    h += '<button class="pe' + (o.color === 'fam' && e.fam ? ' lt' : '') + '" data-s="' + e.s + '" style="grid-row:' + gr + ';grid-column:' + (e.x + 1) + (bg ? ';background:' + bg : '') + '"><i>' + e.z + '</i><b>' + e.s + '</b>' + (o.names ? '<span>' + e.n + '</span>' : '') + '</button>';
+    var gr = e.block ? e.row + 4 : e.row + 1, bg = o.color === 'metal' ? (e.metal ? '#F6A04D' : '#A5D34F') : o.color === 'fam' ? (e.fam ? FAM[e.fam].c : '') : o.pick ? o.pick(e) : '';
+    h += '<button class="pe' + (o.color === 'fam' && e.fam ? ' lt' : '') + (o.pick && bg ? ' hl' : '') + '"' + (o.pick ? ' disabled' : '') + ' data-s="' + e.s + '" style="grid-row:' + gr + ';grid-column:' + (e.x + 1) + (bg ? ';background:' + bg : '') + '"><i>' + e.z + '</i><b>' + e.s + '</b>' + (o.names ? '<span>' + e.n + '</span>' : '') + '</button>';
   });
   return h + '</div></div><div class="swipe">👈 גוללים את הטבלה הצידה 👉</div>';
 }
+/* full-size table picture for questions, with marked elements */
+function ptFig(pick) { return '<div class="ptfig">' + ptable({ pick: pick }) + '</div>'; }
 /* small table picture that fits a phone without scrolling. pick(e) -> colour or '' */
 function ptMini(pick, extra) {
-  var c = 18, s = '<svg class="fig" viewBox="0 0 346 196" width="346" height="196"><rect width="346" height="196" rx="8" fill="#1F2B47"/>';
+  var c = 18, s = '<svg class="fig" viewBox="0 0 346 196" width="700"><rect width="346" height="196" rx="8" fill="#1F2B47"/>';
   for (var x = 1; x <= 18; x++) { var k = x <= 2 ? x : x >= 13 ? x - 10 : 0; if (k) s += '<text x="' + (18 + (x - .5) * c) + '" y="12" font-size="10" font-weight="700" fill="#FFC940" text-anchor="middle">' + k + '</text>'; }
   for (var r = 1; r <= 7; r++) s += '<text x="9" y="' + (17 + (r - .5) * c + 4) + '" font-size="10" font-weight="700" fill="#FFC940" text-anchor="middle">' + r + '</text>';
   EL.forEach(function (e) {
