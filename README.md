@@ -2,6 +2,14 @@
 
 אפליקציות תרגול ולימוד שרצות בדפדפן, בלי התקנה.
 
-## English
+הסידור: `מקצוע / כיתה / אפליקציה`
 
-- [יחידה 2: סוכן סמוי](https://iradhi.github.io/tutorials/English/Unit2Spies/) – אוצר מילים, Present Perfect ו־Relative Clauses (כיתה ח׳)
+## כיתה ח׳ (8thGrade)
+
+### אנגלית
+
+- [יחידה 2: סוכן סמוי](https://iradhi.github.io/tutorials/English/8thGrade/Unit2Spies/) – אוצר מילים, Present Perfect ו־Relative Clauses
+
+### מדעים
+
+- [אטומים והטבלה המחזורית](https://iradhi.github.io/tutorials/Science/8thGrade/PeriodicTable/) – אטום ומולקולה, יסוד ותרכובת, סימולים, מספר אטומי, מתכות ואל־מתכות, משפחות כימיות ואוריינות מדעית

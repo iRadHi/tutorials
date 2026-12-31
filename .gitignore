@@ -1,4 +1,5 @@
 # Everything is ignored except what is listed here.
+# Layout: Subject/Grade/App  (one grade folder per child, no names - the repo is public)
 # To publish another app, add a line for its folder.
 /*
 !/.gitignore
@@ -6,4 +7,15 @@
 
 !/English/
 /English/*
+!/English/8thGrade/
+/English/8thGrade/*
+!/English/8thGrade/Unit2Spies/
+# old address, redirects to 8thGrade/Unit2Spies
 !/English/Unit2Spies/
+
+!/Science/
+/Science/*
+!/Science/8thGrade/
+/Science/8thGrade/*
+!/Science/8thGrade/PeriodicTable/
+/Science/8thGrade/PeriodicTable/publish/
