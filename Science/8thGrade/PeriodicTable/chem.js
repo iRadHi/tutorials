@@ -33,8 +33,8 @@ var FAM = {
   hal: { n: 'ההלוגנים', one: 'הלוגן', col: 7, c: '#12807F' },
   nob: { n: 'הגזים האצילים', one: 'גז אציל', col: 8, c: '#4A56B8' }
 };
-// elements worth knowing by heart
-var COMMON = 'H He C N O F Ne Na Mg Al Si P S Cl Ar K Ca Fe Cu Zn Ag Au Hg Br I Pb Li'.split(' ').map(function (s) { return BY[s]; });
+// elements named on the exam pages (17-19, 28, 35, 39-40)
+var COMMON = 'H He Li C N O F Ne Na Mg Al Si S Cl Ar K Fe Ag Au Hg Br I'.split(' ').map(function (s) { return BY[s]; });
 var MAIN = EL.filter(function (e) { return e.col; });
 function inFam(f) { return EL.filter(function (e) { return e.fam === f; }); }
 function sy(s) { return ltr('<b>' + s + '</b>'); }
@@ -72,7 +72,7 @@ function ptMini(pick, extra) {
   return s + (extra || '') + '</svg>';
 }
 
-/* ---------- molecules (colours as in the book, p. 18) ---------- */
+/* ---------- molecules: those on p. 18, plus chlorine (p. 39) ---------- */
 var AC = { H: '#C9CED6', O: '#D22F2F', C: '#33363D', N: '#2F55C8', Cl: '#3DA64B', He: '#F2A03D', Ne: '#A763C9', Ar: '#1F7A5A', S: '#E5C32B' };
 var AR = { H: 15, O: 22, C: 23, N: 22, Cl: 25, He: 15, Ne: 19, Ar: 27, S: 24 };
 /* a: [atom, x, y] around the centre; f: formula; el: made of one kind of atom */
@@ -82,14 +82,9 @@ var MOLS = {
   O2: { n: 'חמצן', a: [['O', -16, 0], ['O', 16, 0]] },
   N2: { n: 'חנקן', a: [['N', -15, 0], ['N', 15, 0]] },
   Cl2: { n: 'כלור', a: [['Cl', -19, 0], ['Cl', 19, 0]] },
-  O3: { n: 'אוזון', a: [['O', -26, 12], ['O', 26, 12], ['O', 0, -8]] },
   H2O: { n: 'מים', a: [['H', -20, 15], ['H', 20, 15], ['O', 0, -3]] },
   CO2: { n: 'פחמן דו־חמצני', a: [['O', -32, 0], ['O', 32, 0], ['C', 0, 0]] },
-  CO: { n: 'פחמן חד־חמצני', a: [['C', -16, 0], ['O', 16, 0]] },
-  CH4: { n: 'מתאן', a: [['H', 0, -28], ['H', -27, 9], ['H', 27, 9], ['C', 0, 0], ['H', 0, 17]] },
-  NH3: { n: 'אמוניה', a: [['H', -24, 12], ['H', 24, 12], ['N', 0, -4], ['H', 0, 18]] },
-  HCl: { n: 'מימן כלורי', a: [['Cl', 8, 0], ['H', -22, 0]] },
-  H2O2: { n: 'מי חמצן', a: [['H', -34, -14], ['H', 34, 14], ['O', -15, 0], ['O', 15, 0]] }
+  CH4: { n: 'מתאן', a: [['H', 0, -28], ['H', -27, 9], ['H', 27, 9], ['C', 0, 0], ['H', 0, 17]] }
 };
 Object.keys(MOLS).forEach(function (k) {
   var m = MOLS[k], cnt = {}; m.k = k; m.a.forEach(function (x) { cnt[x[0]] = (cnt[x[0]] || 0) + 1; });
@@ -118,14 +113,4 @@ function atomFig(p, e, noLab) {
   for (i = n - 1; i >= 0; i--) { a = i * 2.4; r = 5.2 * Math.sqrt(i); s += '<circle cx="' + (110 + r * Math.cos(a)) + '" cy="' + (100 + r * Math.sin(a)) + '" r="5.5" fill="#E5484D" stroke="#fff" stroke-width=".8"/>'; }
   if (!noLab) s += '<text x="4" y="18" font-size="16" font-weight="800" fill="#C5303A">' + p + 'p⁺</text><text x="216" y="18" font-size="16" font-weight="800" text-anchor="end" fill="#1B5FC0">' + e + 'e⁻</text>';
   return s + '</svg>';
-}
-/* simple bar chart: rows [label, value], optional reference line {v, t} */
-function bars(rows, unit, ref) {
-  var W = 340, H = 220, L = 40, B = 190, max = 2, s = '<svg class="fig" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '">';
-  function Y(v) { return B - v / max * 160; }
-  for (var y = 0; y <= max; y += .5) s += '<line x1="' + L + '" x2="' + W + '" y1="' + Y(y) + '" y2="' + Y(y) + '" stroke="#DCE6F2"/><text x="' + (L - 6) + '" y="' + (Y(y) + 4) + '" font-size="11" text-anchor="end" fill="#4E5E80">' + y + '</text>';
-  var w = (W - L) / rows.length;
-  rows.forEach(function (r, i) { var x = L + i * w + w * .2; s += '<rect x="' + x + '" y="' + Y(r[1]) + '" width="' + w * .6 + '" height="' + (B - Y(r[1])) + '" rx="3" fill="#2F7FEA"/><text x="' + (x + w * .3) + '" y="' + (Y(r[1]) - 5) + '" font-size="12" font-weight="700" text-anchor="middle" fill="#1F2B47">' + r[1].toFixed(2) + '</text><text x="' + (x + w * .3) + '" y="' + (B + 17) + '" font-size="13" font-weight="700" text-anchor="middle" fill="#1F2B47">' + r[0] + '</text>'; });
-  if (ref) s += '<line x1="' + L + '" x2="' + W + '" y1="' + Y(ref.v) + '" y2="' + Y(ref.v) + '" stroke="#E5484D" stroke-width="2.5" stroke-dasharray="7 5"/><text x="' + (L + 6) + '" y="' + (Y(ref.v) - 6) + '" font-size="12" font-weight="800" fill="#B83555">' + ref.t + '</text>';
-  return s + '<text x="' + (L + 4) + '" y="12" font-size="12" font-weight="700" fill="#1F2B47">' + unit + '</text></svg>';
 }

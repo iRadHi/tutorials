@@ -32,12 +32,12 @@ var labSortAtoms = sortLab('מיון חלקיקים', 'אטומים או מול�
   return SH(['N2', 'CO2', 'CH4', 'Ar', 'O2', 'H2', 'Ne', 'He', 'H2O']).map(function (k) { var m = MOLS[k], a = m.type === 'atom'; return { h: mol(k, 170) + '<b>' + m.n + '</b>', b: a ? 0 : 1, e: m.n + ': ' + (a ? 'אטום בודד.' : m.total + ' אטומים מחוברים – מולקולה.') }; });
 });
 var labSortComp = sortLab('מיון: יסוד או תרכובת', 'יסוד או תרכובת?', 'בדקו כמה <b>סוגים</b> של אטומים יש במולקולה.', [{ n: 'מולקולה של יסוד', c: '#4CBF5F' }, { n: 'מולקולה של תרכובת', c: '#EC5B78' }], function () {
-  return SH(MOLK).slice(0, 9).map(function (k) { var m = MOLS[k], el = m.type === 'elem'; return { h: mol(k, 170) + '<b>' + m.n + ' ' + m.f + '</b>', b: el ? 0 : 1, e: el ? 'רק אטומי ' + BY[m.kinds[0]].n + ' – יסוד.' : m.kinds.map(function (s) { return BY[s].n; }).join(' ו') + ' – תרכובת.' }; });
+  return SH(MOLK).map(function (k) { var m = MOLS[k], el = m.type === 'elem'; return { h: mol(k, 170) + '<b>' + m.n + ' ' + m.f + '</b>', b: el ? 0 : 1, e: el ? 'רק אטומי ' + BY[m.kinds[0]].n + ' – יסוד.' : m.kinds.map(function (s) { return BY[s].n; }).join(' ו') + ' – תרכובת.' }; });
 });
 
 /* ---- molecule builder ---- */
 var labBuild = { name: 'בונים מולקולות', run: function (el) {
-  var parts = [], miss = SH(['H2O', 'O2', 'CO2', 'CH4', 'NH3', 'H2', 'N2', 'HCl']), mi = 0, tm;
+  var parts = [], miss = SH(['H2O', 'O2', 'CO2', 'CH4', 'H2', 'N2', 'Cl2']), mi = 0, tm;
   el.innerHTML = labHead('מפעל המולקולות', 'לחצו על אטומים כדי לחבר אותם. האפליקציה תזהה מה בניתם, ותגיד אם זה <b>יסוד</b> או <b>תרכובת</b>.') +
     '<div class="law" id="ms"></div><div class="stage build" id="st"></div><div class="atoms">' + ['H', 'O', 'C', 'N', 'Cl'].map(function (s) { return '<button class="abtn" data-a="' + s + '"><i style="background:' + AC[s] + '"></i>' + ltr('<b>' + s + '</b>') + ' ' + BY[s].n + '</button>'; }).join('') + '</div><div class="nav"><button class="btn ghost sm" id="un">↶ הסרת אטום</button><button class="btn ghost sm" id="cl">🗑 ניקוי</button></div><div class="readout" id="ro"></div>';
   function mission() { $('#ms', el).innerHTML = mi < miss.length ? '🎯 משימה ' + (mi + 1) + ' מתוך ' + miss.length + ': בנו מולקולה של <b>' + MOLS[miss[mi]].n + '</b> ' + MOLS[miss[mi]].f : '🏆 כל המשימות הושלמו! המשיכו לבנות חופשי.'; }
@@ -80,7 +80,7 @@ var labMemory = { name: 'משחק זיכרון', run: function (el) {
 /* ---- atom builder ---- */
 var labAtom = { name: 'בונים אטום', run: function (el) {
   var p = 1, e = 1, mi = 0, tm, wait = false;
-  var M = [['בנו אטום <b>ניטרלי</b> של ליתיום', 3, 3], ['בנו אטום <b>ניטרלי</b> של פחמן', 6, 6], ['בנו את היון של <b>פלואור</b> מהספר: 9 פרוטונים, 10 אלקטרונים', 9, 10], ['בנו את היון של <b>מגנזיום</b> מהספר: 12 פרוטונים, 10 אלקטרונים', 12, 10], ['בנו אטום <b>ניטרלי</b> של ניאון', 10, 10], ['בנו יון <b>חיובי</b> של נתרן, שאיבד אלקטרון אחד', 11, 10]];
+  var M = [['בנו אטום <b>ניטרלי</b> של ליתיום', 3, 3], ['בנו אטום <b>ניטרלי</b> של פחמן', 6, 6], ['בנו את היון של <b>פלואור</b> מהספר: 9 פרוטונים, 10 אלקטרונים', 9, 10], ['בנו את היון של <b>מגנזיום</b> מהספר: 12 פרוטונים, 10 אלקטרונים', 12, 10], ['בנו אטום <b>ניטרלי</b> של ניאון', 10, 10]];
   el.innerHTML = labHead('בונים אטום', 'הוסיפו והורידו פרוטונים ואלקטרונים. שימו לב: מה קובע <b>איזה יסוד</b> זה, ומה קובע אם הוא <b>ניטרלי</b>?') + '<div class="law" id="ms"></div><div class="abuild"><div id="fg"></div><div id="tl"></div></div>' +
     '<div class="pm"><span>🔴 פרוטונים</span><button class="btn berry sm" data-d="p-">−</button><b id="np"></b><button class="btn berry sm" data-d="p+">+</button></div><div class="pm"><span>🔵 אלקטרונים</span><button class="btn sm" data-d="e-">−</button><b id="ne"></b><button class="btn sm" data-d="e+">+</button></div><div class="readout" id="ro"></div>';
   function mission() { wait = false; $('#ms', el).innerHTML = mi < M.length ? '🎯 משימה ' + (mi + 1) + ' מתוך ' + M.length + ': ' + M[mi][0] : '🏆 כל המשימות הושלמו!'; }
@@ -123,7 +123,7 @@ var labHunt = { name: 'ציד יסודות ⏱️', run: function (el) {
   function play() {
     var t = 60, sc = 0, cur, lastT = 60;
     el.innerHTML = '<div class="hud"><span>⏱️ <b id="tm">60</b></span><span>ניקוד: <b id="sc">0</b></span></div><div class="law" id="tk"></div>' + ptable({ color: 'none' }) + '<div class="readout" id="ro">לחצו על היסוד בטבלה.</div>';
-    function nextT() { var e; do { e = P(Math.random() < .6 ? LOCS : COMMON); } while (e === cur); cur = e; var k = e.col && LOCS.indexOf(e) >= 0 ? P([0, 0, 1]) : 1; $('#tk', el).innerHTML = k ? 'מצאו את <b>' + e.n + '</b>' : 'שורה <b>' + e.row + '</b>, טור <b>' + e.col + '</b>'; }
+    function nextT() { var e; var k = Math.random() < .5; do { e = P(k ? COMMON : LOCS); } while (e === cur); cur = e; $('#tk', el).innerHTML = k ? 'מצאו את <b>' + e.n + '</b>' : 'שורה <b>' + e.row + '</b>, טור <b>' + e.col + '</b>'; }
     $$('.pe', el).forEach(function (b) { b.onclick = function () {
       var x = BY[b.dataset.s];
       if (x === cur) { sc++; $('#sc', el).textContent = sc; Snd.coin(); flash(b, 'pgood'); $('#ro', el).innerHTML = '✔ ' + nm(x); nextT(); }
@@ -158,7 +158,7 @@ var labFill = { name: 'משלימים את הטבלה', run: function (el) {
 } };
 
 /* ---- metal test bench ---- */
-var SAMPLES = [{ s: 'Al', c: '#C9D1DB', m: 1, l: 'כסוף ומבריק' }, { s: 'S', c: '#EFD23C', m: 0, l: 'צהוב ולא מבריק' }, { s: 'Cu', c: '#C9713A', m: 1, l: 'חום־אדמדם ומבריק' }, { s: 'I', c: '#3E3350', m: 0, l: 'כהה, מוצק שביר' }, { s: 'Fe', c: '#8D96A3', m: 1, l: 'אפור ומבריק (כשאין חלודה)' }, { s: 'P', c: '#B5433A', m: 0, l: 'אבקה אדומה, לא מבריקה' }, { s: 'Au', c: '#F2C230', m: 1, l: 'צהוב ומבריק' }];
+var SAMPLES = [{ s: 'Al', c: '#C9D1DB', m: 1, l: 'כסוף ומבריק' }, { s: 'S', c: '#EFD23C', m: 0, l: 'צהוב ולא מבריק' }, { s: 'Cu', c: '#C9713A', m: 1, l: 'חום־אדמדם ומבריק' }, { s: 'I', c: '#3E3350', m: 0, l: 'כהה, מוצק שביר' }, { s: 'Fe', c: '#8D96A3', m: 1, l: 'אפור ומבריק (כשאין חלודה)' }, { s: 'Au', c: '#F2C230', m: 1, l: 'צהוב ומבריק' }];
 var labMetal = { name: 'מעבדת בדיקה', run: function (el) {
   var i = 0, set = SH(SAMPLES), done, tests, ok = 0, tm;
   function draw() {
@@ -174,7 +174,7 @@ var labMetal = { name: 'מעבדת בדיקה', run: function (el) {
       if (done) return; if (Object.keys(tests).length < 2) return toast('בצעו לפחות 2 בדיקות לפני שמחליטים 🔬');
       done = true; var r = +b.dataset.b === s.m; b.classList.add(r ? 'good' : 'bad'); if (r) { ok++; Snd.correct(); addCoins(3); } else Snd.wrong();
       $('#ro', el).innerHTML = (r ? '✔ נכון! ' : '✘ לא. ') + 'זה ' + nm(BY[s.s]) + ' – <b>' + (s.m ? 'מתכת' : 'אל־מתכת') + '</b>. <button class="btn sm" id="nx">' + (i === set.length - 1 ? 'סיום' : 'הדגימה הבאה ←') + '</button>';
-      $('#nx', el).onclick = function () { i++; if (i < set.length) return draw(); el.innerHTML = labHead('סיימתם!', 'זיהיתם נכון ' + ok + ' מתוך ' + set.length + ' דגימות.') + '<div class="nav"><span></span><button class="btn" id="ag">שוב ↻</button></div>'; if (ok >= 6) { Snd.win(); confetti(); } $('#ag', el).onclick = function () { i = 0; ok = 0; set = SH(SAMPLES); draw(); }; };
+      $('#nx', el).onclick = function () { i++; if (i < set.length) return draw(); el.innerHTML = labHead('סיימתם!', 'זיהיתם נכון ' + ok + ' מתוך ' + set.length + ' דגימות.') + '<div class="nav"><span></span><button class="btn" id="ag">שוב ↻</button></div>'; if (ok >= set.length - 1) { Snd.win(); confetti(); } $('#ag', el).onclick = function () { i = 0; ok = 0; set = SH(SAMPLES); draw(); }; };
     }; });
   }
   function scene(t) {
@@ -210,14 +210,14 @@ var labPaint = { name: 'צובעים משפחות', run: function (el) {
 /* ---- alkali metals in water ---- */
 var labWater = { name: 'מתכות במים 💥', run: function (el) {
   var A = [{ s: 'Li', sp: 40, bub: 3, t: 'תוסס בעדינות. נפלט גז מימן.' }, { s: 'Na', sp: 95, bub: 6, t: 'מתרוצץ על המים ותוסס בחוזקה. נפלט גז מימן.' }, { s: 'K', sp: 170, bub: 10, fire: 1, t: 'מגיב בעוצמה רבה, והמימן שנפלט נדלק בלהבה סגלגלה!' }], stop = null;
-  el.innerHTML = labHead('מה קורה כשמתכת אלקלית פוגשת מים?', 'הפילו כל מתכת למים והשוו. <b>שימו לב לשורה בטבלה.</b> את הניסוי הזה עושים רק בסימולציה או בהדגמה של מורה – הוא מסוכן!') + '<div class="stage water ltrbox"><div class="wsurf"></div><div id="bb"></div><div id="mt"></div></div><div class="figrow">' + A.map(function (a, i) { return '<button class="ptile" data-a="' + i + '">' + tile(a.s) + '</button>'; }).join('') + '<button class="ptile" data-a="3">' + tile('Ar') + '</button></div><div class="readout" id="ro">בחרו יסוד.</div>';
+  el.innerHTML = labHead('מה קורה כשמתכת אלקלית פוגשת מים?', 'הפילו כל מתכת למים, ואז נסו גם גז אציל. את הניסוי הזה עושים רק בסימולציה או בהדגמה של מורה – הוא מסוכן!') + '<div class="stage water ltrbox"><div class="wsurf"></div><div id="bb"></div><div id="mt"></div></div><div class="figrow">' + A.map(function (a, i) { return '<button class="ptile" data-a="' + i + '">' + tile(a.s) + '</button>'; }).join('') + '<button class="ptile" data-a="3">' + tile('Ar') + '</button></div><div class="readout" id="ro">בחרו יסוד.</div>';
   $$('[data-a]', el).forEach(function (b) { b.onclick = function () {
     if (stop) stop(); stop = null; var i = +b.dataset.a, mt = $('#mt', el), bb = $('#bb', el), W = $('.stage', el).clientWidth, ro = $('#ro', el); bb.innerHTML = ''; mt.innerHTML = '';
     $$('.ptile', el).forEach(function (x) { x.classList.toggle('on', x === b); });
     if (i === 3) { Snd.tap(); ro.innerHTML = 'ארגון הוא <b>גז אציל</b>. הזרמנו אותו למים ו... <b>לא קרתה שום תגובה</b> 😴. הוא כמעט אינו פעיל כימית.'; return; }
     var a = A[i], x = W / 2, d = 1, life = 5, y = -10, acc = 0; Snd.whoosh(); ro.innerHTML = '…';
     stop = loop(function (dt) {
-      if (y < 60) { y = Math.min(60, y + 260 * dt); if (y === 60) { Snd.noise(0, 1.2 + i * .7, .06 + i * .07, 1500, 5000); ro.innerHTML = '<b>' + BY[a.s].n + '</b> (שורה ' + BY[a.s].row + '): ' + a.t + ' ← ' + (i === 0 ? 'עכשיו נסו את נתרן.' : i === 1 ? 'עכשיו נסו את אשלגן.' : 'ככל שיורדים בטור, התגובה חזקה יותר.'); } }
+      if (y < 60) { y = Math.min(60, y + 260 * dt); if (y === 60) { Snd.noise(0, 1.2 + i * .7, .06 + i * .07, 1500, 5000); ro.innerHTML = '<b>' + BY[a.s].n + '</b> (שורה ' + BY[a.s].row + '): ' + a.t + ' ← ' + (i === 0 ? 'עכשיו נסו את נתרן.' : i === 1 ? 'עכשיו נסו את אשלגן.' : 'ועכשיו נסו את ארגון, הגז האציל.'); } }
       else {
         life -= dt * (1 + i * .5); x += d * a.sp * dt; if (x < 30 || x > W - 30) { d = -d; x = Math.max(30, Math.min(W - 30, x)); } if (Math.random() < .02 * (i + 1)) d = -d;
         acc += dt * a.bub * 4; while (acc > 1) { acc--; var u = document.createElement('i'); u.className = 'bub'; u.style.left = x - 12 + Math.random() * 24 + 'px'; bb.appendChild(u); setTimeout(function (q) { q.remove(); }.bind(null, u), 900); }
@@ -247,7 +247,7 @@ var labNeon = { name: 'נורות ניאון 💡', run: function (el) {
 /* ---- writing full answers ---- */
 var OPEN = [
   { q: 'תלמיד אמר: "חמצן בנוי ממולקולות, ולכן הוא תרכובת". האם הוא צודק? נמקו.', a: 'התלמיד טועה. במולקולת חמצן יש שני אטומים, אבל שניהם מאותו סוג – אטומי חמצן. חומר הבנוי מסוג אחד של אטומים הוא יסוד. תרכובת בנויה משני סוגי אטומים או יותר.', c: ['כתבתי שהוא טועה', 'כתבתי שכל האטומים במולקולה מאותו סוג', 'כתבתי מהו יסוד או מהי תרכובת'] },
-  { q: 'מדוע ממלאים בלונים בהליום ולא במימן, אף ששניהם קלים מהאוויר? הסבירו לפי המשפחות הכימיות.', a: 'הליום הוא גז אציל, וגזים אצילים כמעט אינם פעילים מבחינה כימית, ולכן הוא אינו נשרף. מימן מגיב בקלות עם חמצן ועלול להישרף, ולכן הוא מסוכן.', c: ['כתבתי שהליום הוא גז אציל', 'כתבתי שגז אציל כמעט אינו פעיל כימית', 'כתבתי שמימן מגיב או נשרף'] },
+  { q: 'מדוע הגזים האצילים נמצאים בטבע כאטומים בודדים, ולא בתרכובות?', a: 'הגזים האצילים כמעט אינם פעילים מבחינה כימית. לכן הם לא מתחברים לאטומים אחרים, ונשארים אטומים בודדים.', c: ['כתבתי שהם כמעט אינם פעילים כימית', 'כתבתי שהם לא מתחברים לאטומים אחרים', 'השתמשתי במילת נימוק כמו "כי" או "לכן"'] },
   { q: 'מדוע לא נמצא בטבע גוש של נתרן טהור?', a: 'נתרן הוא מתכת אלקלית. מתכות אלקליות פעילות מאוד מבחינה כימית: הן מתרכבות בקלות עם חומרים אחרים, כמו חמצן ומים. לכן הן נמצאות בטבע רק בתרכובות.', c: ['כתבתי שנתרן הוא מתכת אלקלית', 'כתבתי שהוא פעיל מאוד / מתרכב בקלות', 'כתבתי שבטבע הוא נמצא בתרכובות'] },
   { q: 'קיבלתם גוש של יסוד לא ידוע. תארו שתי בדיקות שיעזרו לקבוע אם הוא מתכת, ומה תהיה התוצאה אם הוא אכן מתכת.', a: 'בדיקה ראשונה: מחברים את הגוש למעגל חשמלי עם סוללה ונורה. אם הוא מתכת, הנורה תידלק. בדיקה שנייה: מכים בו בפטיש. אם הוא מתכת, הוא ישתטח ולא יתפורר.', c: ['תיארתי שתי בדיקות שונות', 'כתבתי מה תהיה התוצאה בכל בדיקה', 'הבדיקות מתאימות לתכונות של מתכות (ברק, ריקוע, חשמל, חום)'] },
   { q: 'היסוד סלניום נמצא בטבלה מתחת לגפרית, באותו טור. מה אפשר לשער על התכונות שלו? נמקו.', a: 'אפשר לשער שתכונותיו דומות לתכונות של גפרית, כי שני היסודות נמצאים באותו טור. טור הוא משפחה כימית, וליסודות במשפחה יש תכונות דומות.', c: ['כתבתי שהתכונות יהיו דומות לגפרית', 'כתבתי שהם באותו טור / אותה משפחה', 'השתמשתי במילת נימוק כמו "כי"'] },
