@@ -27,12 +27,7 @@ var EL = RAW.split(',').map(function (r, i) {
   e.fam = e.s === 'H' ? null : col === 1 ? 'alk' : col === 7 ? 'hal' : col === 8 ? 'nob' : null;
   return e;
 });
-/* 104-118: not in the book's table, so shown only in the explorer and never asked about. metal: null = not known for sure */
-var EXTRA = 'Rf רתרפורדיום,Db דובניום,Sg סיבורגיום,Bh בוהריום,Hs האסיום,Mt מייטנריום,Ds דרמשטטיום,Rg רנטגניום,Cn קופרניקיום,Nh ניהוניום,Fl פלרוביום,Mc מוסקוביום,Lv ליברמוריום,Ts טנסין,Og אוגנסון'.split(',').map(function (r, i) {
-  var p = r.split(' '), x = i + 4;
-  return { z: 104 + i, s: p[0], n: p[1], row: 7, x: x, col: x >= 13 ? x - 10 : null, block: 0, metal: i < 5 ? true : null, half: false, state: 'לא ידוע', fam: null, extra: 1 };
-});
-var BY = {}; EL.concat(EXTRA).forEach(function (e) { BY[e.s] = e; });
+var BY = {}; EL.forEach(function (e) { BY[e.s] = e; });
 var FAM = {
   alk: { n: 'המתכות האלקליות', one: 'מתכת אלקלית', col: 1, c: '#F0703A' },
   hal: { n: 'ההלוגנים', one: 'הלוגן', col: 7, c: '#12807F' },
@@ -50,18 +45,18 @@ function tile(s, o) {
   var e = BY[s]; o = o || {};
   return '<div class="tile' + (o.big ? ' big' : '') + '" style="--tc:' + tileCol(e) + '"><i>' + (o.noZ ? '' : o.z || e.z) + '</i><b>' + (o.noS ? '?' : e.s) + '</b><span>' + (o.noN ? '&nbsp;' : e.n) + '</span></div>';
 }
-function tileCol(e) { return e.extra ? '#6B7690' : e.fam ? FAM[e.fam].c : e.metal ? '#C77B1B' : '#3F9142'; }
+function tileCol(e) { return e.fam ? FAM[e.fam].c : e.metal ? '#C77B1B' : '#3F9142'; }
 
-/* full table, tappable.  o.color: 'none' | 'metal' | 'fam'; o.names: show names; o.pick(e): colour for a marked element, the table is then only a picture; o.all: add 104-118 */
+/* full table, tappable.  o.color: 'none' | 'metal' | 'fam'; o.names: show names; o.pick(e): colour for a marked element, the table is then only a picture */
 function ptable(o) {
   o = o || {};
   var h = '<div class="ptw"><div class="pt ' + (o.names ? 'names' : '') + '">';
   for (var x = 1; x <= 18; x++) { var c = x <= 2 ? x : x >= 13 ? x - 10 : 0; if (c) h += '<div class="pth" data-c="' + c + '" style="grid-row:1;grid-column:' + (x + 1) + '">' + c + '</div>'; }
   for (var r = 1; r <= 7; r++) h += '<div class="pth" data-r="' + r + '" style="grid-column:1;grid-row:' + (r + 1) + '">' + r + '</div>';
   h += '<div class="ptx" style="grid-row:7;grid-column:4">57–71</div><div class="ptx" style="grid-row:8;grid-column:4">89–103</div><div class="ptgap" style="grid-row:9;grid-column:1"></div>';
-  (o.all ? EL.concat(EXTRA) : EL).forEach(function (e) {
+  EL.forEach(function (e) {
     var gr = e.block ? e.row + 4 : e.row + 1, bg = o.color === 'metal' ? (e.metal ? '#F6A04D' : '#A5D34F') : o.color === 'fam' ? (e.fam ? FAM[e.fam].c : '') : o.pick ? o.pick(e) : '';
-    h += '<button class="pe' + (e.extra ? ' extra' : '') + (o.color === 'fam' && e.fam ? ' lt' : '') + (o.pick && bg ? ' hl' : '') + '"' + (o.pick ? ' disabled' : '') + ' data-s="' + e.s + '" style="grid-row:' + gr + ';grid-column:' + (e.x + 1) + (bg ? ';background:' + bg : '') + '"><i>' + e.z + '</i><b>' + e.s + '</b>' + (o.names ? '<span>' + e.n + '</span>' : '') + '</button>';
+    h += '<button class="pe' + (o.color === 'fam' && e.fam ? ' lt' : '') + (o.pick && bg ? ' hl' : '') + '"' + (o.pick ? ' disabled' : '') + ' data-s="' + e.s + '" style="grid-row:' + gr + ';grid-column:' + (e.x + 1) + (bg ? ';background:' + bg : '') + '"><i>' + e.z + '</i><b>' + e.s + '</b>' + (o.names ? '<span>' + e.n + '</span>' : '') + '</button>';
   });
   return h + '</div></div><div class="swipe">👈 גוללים את הטבלה הצידה 👉</div>';
 }
