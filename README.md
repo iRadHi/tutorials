@@ -17,3 +17,9 @@
 ### פיזיקה
 
 - [תנועה וכוחות](https://iradhi.github.io/tutorials/Physics/8thGrade/MotionForces/) – אינטראקציה וכוחות, כבידה ומשקל, כוח שקול, חוקי ניוטון וגרפים של תנועה
+
+## כיתה ו׳ (6thGrade)
+
+### מתמטיקה
+
+- [מתמטיקה כיתה ו׳](https://iradhi.github.io/tutorials/Math/6thGrade/MathPractice/) – שברים, מספרים עשרוניים, אחוזים, הנדסה, נפח מנסרה והכנה למבחן מחצית

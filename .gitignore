@@ -28,3 +28,9 @@
 /Physics/8thGrade/MotionForces/publish/
 # build helper reads local-only files
 /Physics/8thGrade/MotionForces/tools/
+
+!/Math/
+/Math/*
+!/Math/6thGrade/
+/Math/6thGrade/*
+!/Math/6thGrade/MathPractice/
