@@ -213,7 +213,7 @@ function pickFrom(t, n, bankShare, seen) {
 }
 function buildSet(t, n) { if (t.groups) { var o = []; litPick(2).forEach(function (g) { o = o.concat(litQs(g)); }); return o; } var r = SH(pickFrom(t, n, .5, {})); save(); return r; }
 function examSet() { // 16 questions from the material (at least 2 per topic) + one literacy text with 4 questions
-  var seen = {}, out = [], ts = TOPICS.filter(function (t) { return !t.groups; }), extra = SH(ts).slice(0, 2);
+  var seen = {}, out = [], ts = TOPICS.filter(function (t) { return !t.groups; }), extra = SH(ts).slice(0, Math.max(0, 16 - 2 * ts.length));
   ts.forEach(function (t) { out = out.concat(pickFrom(t, 2 + (extra.indexOf(t) >= 0 ? 1 : 0), .5, seen)); });
   save(); var L = litQs(litPick(1)[0]), drop = R(0, L.length - 1);
   return SH(out).concat(L.filter(function (q, i) { return i !== drop; }));

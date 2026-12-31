@@ -126,7 +126,7 @@ function elInfo(e) {
   function row(k, v) { return '<div><small>' + k + '</small><b>' + v + '</b></div>'; }
   return '<div class="einfo">' + tile(e.s, { big: 1 }) + '<div><b class="en">' + e.n + ' ' + sy(e.s) + '</b><div class="efacts">' +
     row('מספר אטומי', e.z) + row('פרוטונים', e.z) + row('אלקטרונים*', e.z) + row('סיווג', (e.metal ? 'מתכת' : 'אל־מתכת') + (e.half ? ' / מתכת למחצה' : '')) +
-    row('משפחה', e.fam ? FAM[e.fam].n : e.col && e.s !== 'H' ? 'משפחת טור ' + e.col : '—') + row('שורה (מחזור)', e.row) + row('טור', e.col || 'ללא מספר בספר') + row('בטמפרטורת החדר', e.state) +
+    row('משפחה', e.fam ? FAM[e.fam].n : e.col && e.s !== 'H' ? 'משפחת טור ' + e.col : '—') + row('שורה (מחזור)', e.row) + (IONP.indexOf(e) >= 0 || e.metal ? row('יוצר יונים', 'חיוביים') : IONN.indexOf(e) >= 0 ? row('יוצר יונים', 'שליליים') : e.fam === 'nob' ? row('יוצר יונים', 'כמעט שלא') : '') + row('טור', e.col || 'ללא מספר בספר') + row('בטמפרטורת החדר', e.state) +
     '</div><ul>' + elProps(e).map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul>' + (FACTS[e.s] ? '<div class="tip">💡 ' + FACTS[e.s] + '</div>' : '') + '<small>* באטום ניטרלי</small></div></div>';
 }
 /* the explorer itself: used in the lab and in the always-available window */
@@ -328,4 +328,50 @@ var labOpen = { name: 'כותבים תשובה מלאה', run: function (el) {
   draw();
 } };
 
-var LABS = { atom: [labSortAtoms], comp: [labBuild, labSortComp], sym: [labMemory], znum: [labAtom], table: [labExplore, labFill, labHunt], metal: [labMetal], fam: [labPaint, labWater, labNeon], lit: [labOpen] };
+/* ---- electron transfer between a metal and a non-metal ---- */
+var labIon = { name: 'מעבירים אלקטרונים', run: function (el) {
+  var PAIRS = [['Na', 'Cl', 1], ['K', 'F', 1], ['Mg', 'O', 2], ['Li', 'Br', 1], ['Ca', 'S', 2]], i = 0, moved;
+  function draw() {
+    var p = PAIRS[i], a = BY[p[0]], b = BY[p[1]], done = moved === p[2];
+    function side(e, n) { var d = e.z - n; return '<div class="ionb"><div>' + tile(e.s) + '</div>' + atomFig(e.z, n) + '<b class="' + (d > 0 ? 'ip' : d < 0 ? 'in' : '') + '">' + (d > 0 ? 'יון חיובי ' + ltr('+' + d) : d < 0 ? 'יון שלילי ' + ltr('−' + -d) : 'ניטרלי') + '</b></div>'; }
+    el.innerHTML = labHead('מי מוסר ומי מקבל?', 'משמאל <b>מתכת</b>, מימין <b>אל־מתכת</b>. העבירו ' + (p[2] === 1 ? 'אלקטרון אחד' : 'שני אלקטרונים, אחד אחרי השני') + ', וראו מה קורה למטען.') + '<div class="ions ltrbox">' + side(a, a.z - moved) + '<div class="iona">' + (done ? '✔' : '→') + '</div>' + side(b, b.z + moved) + '</div>' +
+      '<div class="nav" style="justify-content:center">' + (done ? '<button class="btn sun" id="nx">' + (i < PAIRS.length - 1 ? 'הזוג הבא ←' : 'מהתחלה ↻') + '</button>' : '<button class="btn" id="mv">העברת אלקטרון 🔵</button>') + '</div><div class="readout">' +
+      (!moved ? 'שני האטומים ניטרליים: בכל אחד מספר הפרוטונים שווה למספר האלקטרונים.' : '<b>' + a.n + '</b> מסר ← יש בו פחות אלקטרונים מפרוטונים ← <b>חיובי</b>.<br><b>' + b.n + '</b> קיבל ← יש בו יותר אלקטרונים מפרוטונים ← <b>שלילי</b>.' + (done ? '<br>מספר הפרוטונים לא השתנה, ולכן היסודות נשארו אותם יסודות.' : ' עוד אלקטרון אחד!')) + '</div>';
+    if (done) $('#nx', el).onclick = function () { Snd.tap(); i = (i + 1) % PAIRS.length; moved = 0; draw(); };
+    else $('#mv', el).onclick = function () { moved++; Snd.whoosh(); if (moved === p[2]) { Snd.correct(); addCoins(2); } draw(); };
+  }
+  moved = 0; draw();
+} };
+
+/* ---- the class worksheet: fill in the properties of each element ---- */
+function sheetRow(e) { return { loc: e.metal ? (e.x <= 2 ? 'שמאל' : 'מרכז') : 'ימין', st: e.state, el: e.metal ? 'כן' : 'לא', heat: e.metal ? 'כן' : 'לא', sh: e.metal ? 'כן' : 'לא', ion: e.metal ? 'חיוביים' : 'שליליים' }; }
+var SHEET_Q = [['loc', 'מיקום בטבלה', ['ימין', 'מרכז', 'שמאל']], ['st', 'מצב צבירה בטמפ׳ החדר', ['מוצק', 'נוזל', 'גז']], ['el', 'מוליך חשמל', ['כן', 'לא']], ['heat', 'מוליך חום', ['כן', 'לא']], ['sh', 'מבריק', ['כן', 'לא']], ['ion', 'יוצר יונים', ['חיוביים', 'שליליים']]];
+var labSheet = { name: 'דף העבודה', run: function (el) {
+  var SETS = [['אל־מתכות (כמו בדף)', SHEET], ['מתכות', 'Na Mg Fe Cu Ag Hg'.split(' ').map(function (s) { return BY[s]; })]], k = 0, i = 0, clean = 0;
+  function pills() { return '<div class="surfs">' + SETS.map(function (s, j) { return '<button class="chip ' + (j === k ? 'on' : '') + '" data-k="' + j + '">' + s[0] + '</button>'; }).join('') + '</div>'; }
+  function bindPills() { $$('[data-k]', el).forEach(function (b) { b.onclick = function () { Snd.tap(); k = +b.dataset.k; i = 0; clean = 0; draw(); }; }); }
+  function draw() {
+    var set = SETS[k][1], e = set[i], ans = {}, want = e && sheetRow(e);
+    if (!e) {
+      el.innerHTML = labHead('הדף המלא', 'מילאתם נכון בניסיון הראשון ' + clean + ' מתוך ' + set.length + ' יסודות. כך נראית הטבלה המלאה:') + pills() + '<div class="shw"><table class="tbl"><tr><th>מספר אטומי</th><th>יסוד</th>' + SHEET_Q.map(function (q) { return '<th>' + q[1] + '</th>'; }).join('') + '</tr>' + set.map(function (x) { var r = sheetRow(x); return '<tr><td>' + x.z + '</td><td>' + nm(x) + '</td>' + SHEET_Q.map(function (q) { return '<td>' + r[q[0]] + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div><div class="nav"><span></span><button class="btn" id="ag">שוב ↻</button></div>';
+      if (clean >= set.length - 1) { Snd.win(); confetti(); } bindPills(); $('#ag', el).onclick = function () { i = 0; clean = 0; draw(); }; return;
+    }
+    var first = true, name = SH([e].concat(SH(set.filter(function (x) { return x !== e; })).slice(0, 2)));
+    var Qs = [['nm', 'שם היסוד וסמל כימי', name.map(nm), nm(e)]].concat(SHEET_Q.map(function (q) { return [q[0], q[1], q[2], want[q[0]]]; }));
+    el.innerHTML = labHead('ממלאים את דף העבודה', 'יסוד ' + (i + 1) + ' מתוך ' + set.length + '. בחרו תשובה בכל שורה ולחצו "בדיקה". אפשר להיעזר בכפתור הטבלה המחזורית.') + pills() + '<div class="law" style="text-align:center">מספר אטומי: <b>' + e.z + '</b></div>' +
+      Qs.map(function (q, qi) { return '<div class="shq" data-q="' + qi + '"><b>' + q[1] + '</b><div class="surfs">' + q[2].map(function (o, oi) { return '<button class="chip" data-o="' + oi + '">' + o + '</button>'; }).join('') + '</div></div>'; }).join('') + '<div class="nav"><span></span><button class="btn" id="ck">בדיקה</button></div><div class="readout" id="ro">בחרו תשובה בכל 7 השורות.</div>';
+    bindPills();
+    $$('.shq', el).forEach(function (r) { $$('.chip', r).forEach(function (b) { b.onclick = function () { Snd.tap(); ans[r.dataset.q] = +b.dataset.o; $$('.chip', r).forEach(function (x) { x.classList.toggle('on', x === b); }); r.classList.remove('g', 'b'); }; }); });
+    $('#ck', el).onclick = function () {
+      if (Object.keys(ans).length < Qs.length) return toast('חסרות תשובות: ' + (Qs.length - Object.keys(ans).length));
+      var bad = 0; Qs.forEach(function (q, qi) { var ok = q[2][ans[qi]] === q[3], r = $('.shq[data-q="' + qi + '"]', el); r.classList.toggle('g', ok); r.classList.toggle('b', !ok); if (!ok) bad++; });
+      if (bad) { first = false; Snd.wrong(); $('#ro', el).innerHTML = '✘ יש ' + bad + ' לתיקון (באדום). רמז: ' + nm(e) + ' הוא <b>' + (e.metal ? 'מתכת' : 'אל־מתכת') + '</b>. ' + (e.metal ? 'מתכות מוליכות, מבריקות ומוסרות אלקטרונים.' : 'אל־מתכות מוליכות גרוע, אינן מבריקות ומקבלות אלקטרונים.'); return; }
+      if (first) clean++; Snd.correct(); addCoins(first ? 5 : 2); this.disabled = true;
+      $('#ro', el).innerHTML = '✔ הכול נכון! ' + nm(e) + ' יוצר יונים ' + want.ion + '. <button class="btn sm" id="nx">' + (i < set.length - 1 ? 'היסוד הבא ←' : 'לדף המלא') + '</button>';
+      $('#nx', el).onclick = function () { Snd.tap(); i++; draw(); };
+    };
+  }
+  draw();
+} };
+
+var LABS = { atom: [labSortAtoms], comp: [labBuild, labSortComp], sym: [labMemory], znum: [labAtom], table: [labExplore, labFill, labHunt], metal: [labMetal, labSheet], ion: [labIon, labSheet], fam: [labPaint, labWater, labNeon], lit: [labOpen] };
