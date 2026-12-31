@@ -13,3 +13,7 @@
 ### מדעים
 
 - [אטומים והטבלה המחזורית](https://iradhi.github.io/tutorials/Science/8thGrade/PeriodicTable/) – אטום ומולקולה, יסוד ותרכובת, סימולים, מספר אטומי, מתכות ואל־מתכות, משפחות כימיות ואוריינות מדעית
+
+### פיזיקה
+
+- [תנועה וכוחות](https://iradhi.github.io/tutorials/Physics/8thGrade/MotionForces/) – אינטראקציה וכוחות, כבידה ומשקל, כוח שקול, חוקי ניוטון וגרפים של תנועה

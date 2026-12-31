@@ -19,3 +19,12 @@
 /Science/8thGrade/*
 !/Science/8thGrade/PeriodicTable/
 /Science/8thGrade/PeriodicTable/publish/
+
+!/Physics/
+/Physics/*
+!/Physics/8thGrade/
+/Physics/8thGrade/*
+!/Physics/8thGrade/MotionForces/
+/Physics/8thGrade/MotionForces/publish/
+# build helper reads local-only files
+/Physics/8thGrade/MotionForces/tools/
