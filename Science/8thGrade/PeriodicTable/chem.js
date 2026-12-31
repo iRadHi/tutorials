@@ -51,8 +51,8 @@ function tileCol(e) { return e.fam ? FAM[e.fam].c : e.metal ? '#C77B1B' : '#3F91
 function ptable(o) {
   o = o || {};
   var h = '<div class="ptw"><div class="pt ' + (o.names ? 'names' : '') + '">';
-  for (var x = 1; x <= 18; x++) { var c = x <= 2 ? x : x >= 13 ? x - 10 : 0; if (c) h += '<div class="pth" style="grid-row:1;grid-column:' + (x + 1) + '">' + c + '</div>'; }
-  for (var r = 1; r <= 7; r++) h += '<div class="pth" data-r="1" style="grid-column:1;grid-row:' + (r + 1) + '">' + r + '</div>';
+  for (var x = 1; x <= 18; x++) { var c = x <= 2 ? x : x >= 13 ? x - 10 : 0; if (c) h += '<div class="pth" data-c="' + c + '" style="grid-row:1;grid-column:' + (x + 1) + '">' + c + '</div>'; }
+  for (var r = 1; r <= 7; r++) h += '<div class="pth" data-r="' + r + '" style="grid-column:1;grid-row:' + (r + 1) + '">' + r + '</div>';
   h += '<div class="ptx" style="grid-row:7;grid-column:4">57–71</div><div class="ptx" style="grid-row:8;grid-column:4">89–103</div><div class="ptgap" style="grid-row:9;grid-column:1"></div>';
   EL.forEach(function (e) {
     var gr = e.block ? e.row + 4 : e.row + 1, bg = o.color === 'metal' ? (e.metal ? '#F6A04D' : '#A5D34F') : o.color === 'fam' ? (e.fam ? FAM[e.fam].c : '') : o.pick ? o.pick(e) : '';

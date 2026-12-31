@@ -96,22 +96,82 @@ var labAtom = { name: 'בונים אטום', run: function (el) {
 
 /* ---- periodic table explorer ---- */
 var FACTS = { H: 'הגז הקל ביותר, והיסוד הנפוץ ביותר ביקום.', He: 'ממלאים בו בלונים 🎈. התגלה קודם בשמש ורק אחר כך בכדור הארץ!', Li: 'נמצא בסוללות של טלפונים 🔋.', C: 'יהלום וגרפיט בעיפרון – שניהם פחמן.', N: 'כ־78% מהאוויר שסביבנו.', O: 'הגז שאנחנו צריכים לנשימה – כ־21% מהאוויר.', F: 'במשחת שיניים יש חומרים עם יונים של פלואור 🪥.', Ne: 'פולט אור אדום בנורות פרסום.', Na: 'חלק ממלח הבישול 🧂.', Mg: 'נשרף באור לבן מסנוור.', Al: 'נייר אלומיניום ופחיות שתייה.', Si: 'שבבי מחשב 💻. מתכת למחצה.', P: 'נמצא בעצמות ובשיניים.', S: 'צהובה, ונמצאת ליד הרי געש 🌋.', Cl: 'משמש לחיטוי מים בבריכות 🏊.', Ar: 'גז אציל, כמעט 1% מהאוויר.', K: 'בננות עשירות באשלגן 🍌.', Ca: 'בונה עצמות, ונמצא במוצרי חלב 🥛.', Ti: 'חזק וקל – במטוסים ובשתלים.', Fe: 'ממנו מייצרים פלדה. מחליד במגע עם אוויר ומים.', Cu: 'בתוך כבלי חשמל ⚡.', Zn: 'מצפים בו ברזל כדי שלא יחליד.', Br: 'האל־מתכת היחידה שהיא נוזל בטמפרטורת החדר.', Kr: 'סופרמן? לא – גז אציל אמיתי!', Ag: 'המוליכה הטובה ביותר של חשמל.', Sn: 'משמש להלחמות באלקטרוניקה.', I: 'הגוף צריך אותו לבלוטת התריס.', Xe: 'משמש בפנסים חזקים.', Cs: 'משמש בשעונים אטומיים ⏱️.', W: 'המתכת עם טמפרטורת ההיתוך הגבוהה ביותר.', Au: 'כמעט לא מגיב ולכן נשאר מבריק אלפי שנים 👑.', Hg: 'המתכת היחידה שהיא נוזל בטמפרטורת החדר.', Pb: 'מתכת כבדה ורעילה.', U: 'דלק בכורים גרעיניים.', Rn: 'גז אציל רדיואקטיבי.', Es: 'על שם אלברט איינשטיין.', Md: 'על שם מנדלייב.', Po: 'על שם פולין, המולדת של מארי קירי.' };
-var labExplore = { name: 'חוקרים את הטבלה', run: function (el) {
-  var F = [['none', 'ללא צבע'], ['metal', 'מתכות / אל־מתכות'], ['fam', 'משפחות']], mode = 'metal';
-  el.innerHTML = labHead('הטבלה המחזורית', 'לחצו על כל יסוד כדי לגלות עליו הכול. השורה והטור שלו יסומנו.') + '<div class="surfs" id="md"></div><div id="tb2"></div><div class="legend2" id="lg"></div><div id="info"></div>';
-  function tab() {
-    $('#md', el).innerHTML = F.map(function (f) { return '<button class="chip ' + (f[0] === mode ? 'on' : '') + '" data-m="' + f[0] + '">' + f[1] + '</button>'; }).join('');
-    $('#tb2', el).innerHTML = ptable({ color: mode, names: 1 });
-    $('#lg', el).innerHTML = mode === 'metal' ? '<span><i style="background:#F6A04D"></i>מתכות</span><span><i style="background:#A5D34F"></i>אל־מתכות</span>' : mode === 'fam' ? FK.map(function (k) { return '<span><i style="background:' + FAM[k].c + '"></i>' + FAM[k].n + '</span>'; }).join('') : '';
-    $$('.chip', el).forEach(function (b) { b.onclick = function () { Snd.tap(); mode = b.dataset.m; tab(); }; });
-    $$('.pe', el).forEach(function (b) { b.onclick = function () { Snd.tap(); info(BY[b.dataset.s]); }; });
+/* filters: f(e) picks elements, t explains the group */
+var FILTERS = [
+  { n: 'הכול', t: 'כל היסודות, לפי מספר אטומי עולה. <b>כתום</b> = מתכות, <b>ירוק</b> = אל־מתכות. לחצו על יסוד, או על מספר של שורה או טור.' },
+  { n: 'מתכות', c: '#F6A04D', f: function (e) { return e.metal; }, t: '<b>מתכות</b> – במרכז ובצד שמאל. רובן כסופות ומבריקות, אפשר לרקע ולכופף אותן, והן מוליכות היטב חשמל וחום.' },
+  { n: 'אל־מתכות', c: '#A5D34F', f: function (e) { return !e.metal; }, t: '<b>אל־מתכות</b> – בצד ימין (וגם מימן!). רובן לא מבריקות, נוטות להתפורר, ומוליכות גרוע חשמל וחום.' },
+  { n: 'מתכות למחצה', c: '#FFC940', f: function (e) { return e.half; }, t: '<b>מתכות למחצה</b> – באזור המפגש בין המתכות לאל־מתכות. יש להן חלק מהתכונות של כל קבוצה. המפורסמת שבהן: צורן.' },
+  { n: 'מתכות אלקליות', c: '#FF9A6B', f: function (e) { return e.fam === 'alk'; }, t: '<b>המתכות האלקליות</b> – טור 1, בלי מימן. רכות ופעילות מאוד: מגיבות עם מים ופולטות גז מימן. בטבע רק בתרכובות.' },
+  { n: 'הלוגנים', c: '#4FC4C0', f: function (e) { return e.fam === 'hal'; }, t: '<b>ההלוגנים</b> – טור 7. אל־מתכות רעילות וצבעוניות, פעילות מאוד, ממולקולות של שני אטומים. שמם אומר "יוצרי מלח".' },
+  { n: 'גזים אצילים', c: '#9AA5F2', f: function (e) { return e.fam === 'nob'; }, t: '<b>הגזים האצילים</b> – טור 8. כמעט אינם פעילים מבחינה כימית, ולכן נמצאים בטבע כאטומים בודדים.' },
+  { n: 'מוצקים', c: '#C9B08A', f: function (e) { return e.state === 'מוצק'; }, t: '<b>מוצקים</b> בטמפרטורת החדר – רוב היסודות, ובהם כמעט כל המתכות.' },
+  { n: 'נוזלים', c: '#6EC1E8', f: function (e) { return e.state === 'נוזל'; }, t: '<b>נוזלים</b> בטמפרטורת החדר – רק שניים: ברום (הלוגן) וכספית (מתכת).' },
+  { n: 'גזים', c: '#E3B5F0', f: function (e) { return e.state === 'גז'; }, t: '<b>גזים</b> בטמפרטורת החדר – כולם אל־מתכות, ובהם כל הגזים האצילים.' }
+];
+function lineFilter(kind, n) { // a row or a column, picked by tapping its number
+  if (kind === 'r') return { n: 'שורה ' + n, c: '#FFC940', f: function (e) { return e.row === n; }, t: '<b>שורה ' + n + '</b> = מחזור ' + n + '. המספר האטומי גדל משמאל לימין.' + (n > 5 ? ' חלק מהיסודות של השורה מוצגים בנפרד, למטה.' : '') };
+  var k = FK.filter(function (f) { return FAM[f].col === n; })[0];
+  return { n: 'טור ' + n, c: '#FFC940', f: function (e) { return e.col === n; }, t: '<b>טור ' + n + '</b> = משפחה כימית' + (k ? ': <b>' + FAM[k].n + '</b>' : '') + '. ליסודות באותו טור יש תכונות דומות.' + (n === 1 ? ' יוצא דופן: מימן, שאינו מתכת אלקלית.' : '') };
+}
+function elProps(e) { // properties, as described on p. 35, 39-40
+  if (e.s === 'H') return ['אל־מתכת, אף שהוא בצד שמאל של הטבלה', 'גז הבנוי ממולקולות של שני אטומים', 'נמצא בטור 1, אבל אינו מתכת אלקלית'];
+  if (e.fam === 'alk') return ['מתכת רכה, כסופה ומבריקה', 'מוליכה היטב חשמל', 'פעילה מאוד: מגיבה עם חמצן ועם מים, ונפלט גז מימן', 'בטבע נמצאת רק בתרכובות'];
+  if (e.fam === 'hal') return ['אל־מתכת צבעונית ורעילה', 'בנוי ממולקולות של שני אטומים', 'פעיל מאוד: יוצר מלחים עם מתכות', 'בטבע נמצא רק בתרכובות'];
+  if (e.fam === 'nob') return ['כמעט אינו פעיל מבחינה כימית', 'קיים בטבע כאטומים בודדים', 'אל־מתכת במצב גז'];
+  if (e.half) return ['מתכת למחצה: יש לו חלק מתכונות המתכות וחלק מתכונות האל־מתכות', 'נמצא באזור המפגש בין שתי הקבוצות'];
+  return e.metal ? ['לרוב המתכות יש ברק מתכתי', 'מתכות מוליכות היטב חשמל וחום', 'את רוב המתכות אפשר לרקע ולכופף'] : ['אל־מתכות הן בדרך כלל מוליכות גרועות של חשמל וחום', 'כשהן מוצקות, הן נוטות להישבר ולהתפורר'];
+}
+function elInfo(e) {
+  function row(k, v) { return '<div><small>' + k + '</small><b>' + v + '</b></div>'; }
+  return '<div class="einfo">' + tile(e.s, { big: 1 }) + '<div><b class="en">' + e.n + ' ' + sy(e.s) + '</b><div class="efacts">' +
+    row('מספר אטומי', e.z) + row('פרוטונים', e.z) + row('אלקטרונים*', e.z) + row('סיווג', (e.metal ? 'מתכת' : 'אל־מתכת') + (e.half ? ' / מתכת למחצה' : '')) +
+    row('משפחה', e.fam ? FAM[e.fam].n : e.col && e.s !== 'H' ? 'משפחת טור ' + e.col : '—') + row('שורה (מחזור)', e.row) + row('טור', e.col || 'ללא מספר בספר') + row('בטמפרטורת החדר', e.state) +
+    '</div><ul>' + elProps(e).map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul>' + (FACTS[e.s] ? '<div class="tip">💡 ' + FACTS[e.s] + '</div>' : '') + '<small>* באטום ניטרלי</small></div></div>';
+}
+/* the explorer itself: used in the lab and in the always-available window */
+function explorer(el) {
+  var cur = FILTERS[0], sel = null;
+  el.innerHTML = '<div class="exbar"><input class="exq" type="search" placeholder="🔍 שם, סימול או מספר" aria-label="חיפוש יסוד"><div class="exf">' + FILTERS.map(function (f, i) { return '<button class="chip" data-i="' + i + '">' + (f.c ? '<i style="background:' + f.c + '"></i>' : '') + f.n + '</button>'; }).join('') + '</div></div><div class="readout ext"></div>' + '<div class="exgrid"><div class="ext2">' + ptable({ color: 'none', names: 1 }) + '</div><div class="exi"></div></div>';
+  function paint() {
+    var n = 0;
+    $$('.pe', el).forEach(function (b) {
+      var e = BY[b.dataset.s], on = !cur.f || cur.f(e); if (on) n++;
+      b.style.background = cur.f ? (on ? cur.c : '') : e.metal ? '#F6A04D' : '#A5D34F';
+      b.classList.toggle('dim', !on); b.classList.toggle('sel', e === sel);
+    });
+    $('.ext', el).innerHTML = cur.t + (cur.f ? ' <b>(' + n + ' יסודות)</b>' : '');
+    $$('.chip', el).forEach(function (b) { b.classList.toggle('on', FILTERS[b.dataset.i] === cur); });
+    $$('.pth', el).forEach(function (h) { h.classList.toggle('on', cur.n === 'שורה ' + h.dataset.r || cur.n === 'טור ' + h.dataset.c); });
   }
-  function info(e) {
-    $$('.pe', el).forEach(function (b) { var x = BY[b.dataset.s]; b.classList.toggle('sel', x === e); b.classList.toggle('dim', !(x === e || x.row === e.row || (!e.block && !x.block && x.x === e.x))); });
-    $('#info', el).innerHTML = '<div class="einfo">' + tile(e.s, { big: 1 }) + '<div><b class="en">' + e.n + '</b><div>מספר אטומי: <b>' + e.z + '</b> (' + e.z + ' פרוטונים)</div><div>שורה (מחזור): <b>' + e.row + '</b>' + (e.col ? ' · טור: <b>' + e.col + '</b>' : ' · נמצא באזור האמצעי, בלי מספר טור בספר') + '</div><div>' + (e.metal ? 'מתכת' : 'אל־מתכת') + (e.half ? ' (נחשב/ת גם למתכת למחצה)' : '') + ' · ' + e.state + ' בטמפרטורת החדר</div>' + (e.fam ? '<div>משפחה: <b>' + FAM[e.fam].n + '</b></div>' : '') + (FACTS[e.s] ? '<div class="tip">💡 ' + FACTS[e.s] + '</div>' : '') + '</div></div>';
+  function pick(e, center) {
+    sel = e; paint(); $('.exi', el).innerHTML = '<button class="iconbtn exx" aria-label="סגירת הכרטיס">✕</button>' + elInfo(e);
+    $('.exx', el).onclick = function () { Snd.tap(); sel = null; paint(); hint(); };
+    if (center) { var w = $('.ptw', el), m = $('.pe.sel', el); w.scrollLeft = m.offsetLeft - w.clientWidth / 2; }
   }
-  tab(); info(BY.Na);
-} };
+  $$('.chip', el).forEach(function (b) { b.onclick = function () { Snd.tap(); cur = FILTERS[b.dataset.i]; paint(); }; });
+  $$('.pth', el).forEach(function (h) { h.onclick = function () { Snd.tap(); cur = h.dataset.r ? lineFilter('r', +h.dataset.r) : lineFilter('c', +h.dataset.c); paint(); }; });
+  $$('.pe', el).forEach(function (b) { b.onclick = function () { Snd.tap(); pick(BY[b.dataset.s]); }; });
+  $('.exq', el).oninput = function () {
+    var v = this.value.trim().toLowerCase(); if (!v) return;
+    var hit = EL.filter(function (e) { return e.s.toLowerCase() === v || String(e.z) === v || e.n === v; })[0] || EL.filter(function (e) { return e.n.indexOf(v) === 0; })[0];
+    if (hit) { cur = FILTERS[0]; pick(hit, true); }
+  };
+  function hint() { $('.exi', el).innerHTML = '<p class="li exhint">👆 לחצו על יסוד כדי לראות את כל המידע עליו</p>'; }
+  hint(); paint();
+}
+var labExplore = { name: 'חוקרים את הטבלה', run: function (el) { el.innerHTML = labHead('הטבלה המחזורית', 'סננו לפי קבוצה, לחצו על יסוד, או על מספר של שורה או טור.') + '<div id="ex"></div>'; explorer($('#ex', el)); } };
+
+/* the table in a window above any screen, so a quiz in progress is not lost */
+function openTable() {
+  if ($('.tbox')) return; Snd.tap();
+  var d = document.createElement('div'), back = document.activeElement; d.className = 'tbox'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'הטבלה המחזורית');
+  d.innerHTML = '<div class="tin"><div class="top"><span class="logo">🔬</span><div class="ttl">הטבלה המחזורית</div><button class="iconbtn" id="tx" aria-label="סגירה">✕</button></div><div class="wrap" id="tw"></div></div>';
+  function close() { d.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', esc); if (back && back.focus) back.focus(); }
+  function esc(e) { if (e.key === 'Escape') close(); }
+  document.body.appendChild(d); document.body.style.overflow = 'hidden'; document.addEventListener('keydown', esc);
+  $('#tx', d).onclick = function () { Snd.tap(); close(); }; explorer($('#tw', d)); $('#tx', d).focus();
+}
 
 /* ---- 60-second hunt ---- */
 var labHunt = { name: 'ציד יסודות ⏱️', run: function (el) {

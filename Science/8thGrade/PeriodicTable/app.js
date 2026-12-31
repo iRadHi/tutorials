@@ -132,7 +132,7 @@ function home() {
     $('#goCh').onclick = function () { Snd.tap(); startQuiz('challenge'); };
     $('#goEx').onclick = function () { Snd.tap(); startQuiz('exam'); };
     $('#goCards').onclick = function () { Snd.tap(); cardsScreen(); };
-    $('#goPT').onclick = function () { Snd.tap(); topicScreen('table', 'lab', 0); };
+    $('#goPT').onclick = function () { Snd.tap(); openTable(); };
     $('#goDrill').onclick = function () { Snd.tap(); drillScreen(); };
     $('#reset').onclick = function (e) { e.preventDefault(); if (confirm('למחוק את כל ההתקדמות (כוכבים, מטבעות, שיאים)?')) { localStorage.removeItem(KEY); S = load(); startScreen(); } };
     $('#chg').onclick = function (e) { e.preventDefault(); startScreen(); };
@@ -382,5 +382,6 @@ function cardsScreen() {
 /* ---------------- boot ---------------- */
 window.addEventListener('DOMContentLoaded', function () {
   root = document.getElementById('app');
+  var f = document.createElement('button'); f.className = 'fab'; f.innerHTML = '🔬 הטבלה המחזורית'; f.onclick = openTable; document.body.appendChild(f);
   if (S.buddy) home(); else startScreen();
 });

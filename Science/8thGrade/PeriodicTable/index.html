@@ -12,7 +12,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
 body{background:#5BBF6A linear-gradient(#7FD0EE,#BFE8F7 40%,#5BBF6A 40.1%) fixed;color:var(--ink);font-family:var(--body);font-size:17px;-webkit-tap-highlight-color:transparent}
-#app{max-width:780px;margin:0 auto;min-height:100vh;background:var(--paper);box-shadow:0 0 0 4px rgba(31,43,71,.2);padding-bottom:40px}
+#app{max-width:780px;margin:0 auto;min-height:100vh;background:var(--paper);box-shadow:0 0 0 4px rgba(31,43,71,.2);padding-bottom:90px}
 button{font-family:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
@@ -219,6 +219,32 @@ svg.fig{direction:ltr;max-width:100%;height:auto;font-family:var(--body)}
 .legend2{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:700}.legend2 i,.key{display:inline-block;width:16px;height:16px;border-radius:4px;margin-left:5px;vertical-align:-2px}
 .einfo{display:flex;gap:14px;align-items:flex-start;background:#F3F7FF;border-radius:16px;padding:12px;margin-top:10px;line-height:1.6}.einfo .en{font:400 24px var(--disp)}.einfo>div:last-child{flex:1}
 .swipe{display:none;text-align:center;color:var(--ink2);font-size:14px}
+.exbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.exq{border:2px solid var(--line-d);border-radius:999px;padding:8px 14px;font:500 16px var(--body);color:var(--ink);width:215px}
+.exf{display:flex;flex-wrap:wrap;gap:6px}.exf .chip{padding:7px 11px;white-space:nowrap}.exf .chip i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-left:5px;vertical-align:-1px}
+.exgrid .pth{cursor:pointer}.pth.on{background:#FFC940!important;color:#1F2B47;border-radius:5px}
+.efacts{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:6px;margin:8px 0}
+.efacts div{background:#fff;border-radius:10px;padding:5px 9px;line-height:1.35}.efacts small{display:block;color:var(--ink2);font-size:12px}
+.einfo ul{margin:6px 0;padding-right:20px}
+.fab{position:fixed;left:14px;bottom:14px;z-index:20;border:0;border-radius:999px;padding:12px 18px;font:400 17px var(--disp);color:#fff;background:linear-gradient(135deg,#8A4FD8,#5B6CF0);box-shadow:0 4px 0 #4A2F9A,0 6px 16px rgba(31,43,71,.35)}
+.tbox{position:fixed;inset:0;z-index:40;background:rgba(31,43,71,.55);overflow-y:auto}
+.tin{max-width:1200px;min-height:100%;margin:0 auto;background:var(--paper)}
+.tbox .pe{height:54px}.tbox .pe b{font-size:19px}.tbox .pe span{font-size:9.5px}
+.ext2{min-width:0}.exi{position:relative}.exhint{text-align:center;padding:10px}
+.exx{position:absolute;left:8px;top:18px;width:34px;height:34px;font-size:15px;z-index:1}
+.tbox .einfo{background:#fff;border:3px solid #8A4FD8}
+@media (min-width:1000px){
+  .tbox .exgrid{display:grid;grid-template-columns:1fr 300px;gap:14px;align-items:start}
+  .tbox .exi{position:sticky;top:76px}
+  .tbox .exi .einfo{flex-direction:column;align-items:center;margin-top:8px}.tbox .einfo>div:last-child{width:100%}
+  .tbox .efacts{grid-template-columns:1fr 1fr}.tbox .efacts div{background:#F3F7FF}
+  .tbox .exhint{background:#fff;border-radius:16px;margin-top:8px;padding:30px 14px}
+}
+@media (max-width:999px){
+  .tbox .exi{position:sticky;bottom:0;z-index:3}
+  .tbox .einfo{max-height:36vh;overflow-y:auto;box-shadow:0 -4px 18px rgba(31,43,71,.25);line-height:1.45}
+  .tbox .efacts div{background:#F3F7FF}
+}
 /* element tile */
 .tile{width:62px;height:68px;flex:none;border-radius:10px;background:#EDF0F4;border:2px solid var(--tc);position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;color:var(--tc);direction:ltr}
 .tile i{position:absolute;left:5px;top:2px;font:700 12px var(--body)}
@@ -262,6 +288,10 @@ textarea{width:100%;border:3px solid var(--line);border-radius:14px;padding:10px
   .hero img{height:84px}
   .swipe{display:block}
   .pt{min-width:860px}
+  .exq{width:100%}.exf{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+  .einfo{padding:10px;gap:8px}.einfo .tile.big{width:62px;height:70px}.einfo .tile.big b{font-size:24px;margin-bottom:4px}.einfo .tile.big i{font-size:12px}.einfo .tile.big span{font-size:12px}
+  .efacts{grid-template-columns:repeat(3,1fr);gap:4px;font-size:14px}.efacts div{padding:3px 6px}.efacts small{font-size:11px}
+  .fab{padding:10px 14px;font-size:15px}
   .m1,.m2{grid-column:1/-1}
   .qq{font-size:18px}
 }
